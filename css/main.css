@@ -66,6 +66,9 @@ p { margin: 0; }
   font-size: 0.95rem;
   font-weight: 500;
   border: 1px solid transparent;
+  background: transparent;   /* <button> não herda o fundo do navegador */
+  font-family: inherit;
+  cursor: pointer;
   transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .btn:hover { transform: translateY(-1px); }
@@ -266,3 +269,22 @@ p { margin: 0; }
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ===== Topo de página interna (empresas, contato, comunidade) ===== */
+.page-hero {
+  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3rem);
+}
+.page-hero h1 {
+  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  max-width: 18ch;
+}
+.page-hero__body {
+  margin-top: 1.1rem;
+  max-width: 56ch;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+/* hidden sempre esconde, mesmo em elemento com display próprio (grid, flex) */
+[hidden] { display: none !important; }

@@ -21,7 +21,7 @@ const PEDIDO = '91000000-0000-0000-0000-000000000001';
 const AGORA = 1_765_000_000_000;
 
 /** fetch falso: `rpcs[nome]` e `checkout[rota]` dizem o que responder. */
-function falso({ rpcs = {}, checkout = {}, usuario = { id: 'cccccccc-0000-0000-0000-000000000006' } } = {}) {
+function falso({ rpcs = {}, checkout = {}, usuario = { id: 'cccccccc-0000-0000-0000-000000000006' }, resend = 200 } = {}) {
   const chamadas = [];
   const fetch = async (url, init = {}) => {
     const corpo = init.body ? JSON.parse(init.body) : null;
@@ -35,6 +35,10 @@ function falso({ rpcs = {}, checkout = {}, usuario = { id: 'cccccccc-0000-0000-0
     }
     if (url === `${ENV.SUPABASE_URL}/auth/v1/user`) {
       return init.headers.authorization === 'Bearer token-bom' ? resp(usuario) : resp({ msg: 'invalid' }, 401);
+    }
+    if (url === 'https://api.resend.com/emails') {
+      if (resend === 'rede') throw new Error('ECONNRESET');
+      return resp(resend === 200 ? { id: 'email_1' } : { message: 'erro' }, resend);
     }
     if (url.startsWith(ENV.SANCOCORE_CHECKOUT_API_URL)) {
       const rota = url.slice(ENV.SANCOCORE_CHECKOUT_API_URL.length);
@@ -258,7 +262,7 @@ test('conciliação aplica o que o Checkout responde, encerra abandonado e repet
   });
   const r = await app(f)(new Request(`${BASE}/conciliar`, { method: 'POST', headers: { 'x-conciliacao-secret': ENV.SANCOCORE_CONCILIACAO_SECRET } }));
   assert.equal(r.status, 200);
-  assert.deepEqual(await r.json(), { consultados: 2, aplicados: { creditado: 1 }, abandonados: 1, erros: 0, arrependimentos: 1 });
+  assert.deepEqual(await r.json(), { consultados: 2, aplicados: { creditado: 1 }, abandonados: 1, erros: 0, arrependimentos: 1, emails: {} });
   const ap = f.chamadas.find((c) => c.url.endsWith('/aplicar_status_checkout'));
   assert.equal(ap.corpo.p_origem, 'conciliacao');
   assert.equal(ap.corpo.p_evento_id, null);
@@ -266,4 +270,80 @@ test('conciliação aplica o que o Checkout responde, encerra abandonado e repet
 
 test('rota desconhecida responde 404', async () => {
   assert.equal((await app(falso())(new Request(`${BASE}/qualquer`))).status, 404);
+});
+
+// ---- E-mail (Resend) --------------------------------------------------------
+
+const DADOS_EMAIL = { tipo: 'confirmacao', pedidoId: PEDIDO, para: 'c@teste', nome: 'Carla', passes: 4, valor: 11.6,
+                      metodo: 'pix', pagoEm: '2026-12-01T15:00:00Z' };
+const COM_EMAIL = { ...ENV, SANCOCORE_RESEND_API_KEY: 're_teste', SANCOCORE_EMAIL_FROM: 'Core <ola@sancocore.com.br>' };
+
+test('crédito confirmado manda o e-mail de confirmação, com chave de idempotência, e marca enviado', async () => {
+  const f = falso({ rpcs: { aplicar_status_checkout: 'creditado', email_do_pedido: DADOS_EMAIL, marcar_email_enviado: null } });
+  const r = await app(f, COM_EMAIL)(await webhook(EVENTO));
+  assert.equal(r.status, 200);
+  const envio = f.chamadas.find((c) => c.url === 'https://api.resend.com/emails');
+  assert.ok(envio, 'chamou o Resend');
+  assert.equal(envio.init.headers.authorization, 'Bearer re_teste');
+  assert.equal(envio.init.headers['idempotency-key'], `sancocore-confirmacao-${PEDIDO}`);
+  assert.deepEqual(envio.corpo.to, ['c@teste']);
+  assert.equal(envio.corpo.from, 'Core <ola@sancocore.com.br>');
+  assert.match(envio.corpo.subject, /4 Títulos de Membro/);
+  assert.match(envio.corpo.text, /R\$\s?11,60/);
+  assert.match(envio.corpo.text, /7 dias/);
+  assert.match(envio.corpo.text, /CNPJ/);
+  assert.doesNotMatch(envio.corpo.text, /\bcota|participação|rendimento|resgate|portador/i, 'CONSTRAINTS §1');
+  const marca = f.chamadas.find((c) => c.url.endsWith('/marcar_email_enviado'));
+  assert.deepEqual(marca.corpo, { p_pedido: PEDIDO, p_tipo: 'confirmacao' });
+});
+
+test('sem chave do Resend o webhook segue 200 e nem consulta o e-mail', async () => {
+  const f = falso({ rpcs: { aplicar_status_checkout: 'creditado' } });
+  const r = await app(f)(await webhook(EVENTO));
+  assert.equal(r.status, 200);
+  assert.equal(f.chamadas.some((c) => c.url.includes('resend') || c.url.endsWith('/email_do_pedido')), false);
+});
+
+test('Resend fora do ar ou recusando não derruba o webhook e não marca enviado', async () => {
+  for (const resend of [500, 403, 'rede']) {
+    const f = falso({ rpcs: { aplicar_status_checkout: 'creditado', email_do_pedido: DADOS_EMAIL }, resend });
+    const r = await app(f, COM_EMAIL)(await webhook(EVENTO));
+    assert.equal(r.status, 200, String(resend));
+    assert.equal(f.chamadas.some((c) => c.url.endsWith('/marcar_email_enviado')), false, String(resend));
+  }
+});
+
+test('aviso que não credita não manda e-mail; estorno manda o de estorno', async () => {
+  const semEfeito = falso({ rpcs: { aplicar_status_checkout: 'ja_pago' } });
+  await app(semEfeito, COM_EMAIL)(await webhook(EVENTO));
+  assert.equal(semEfeito.chamadas.some((c) => c.url.includes('resend')), false);
+
+  const estorno = falso({ rpcs: { aplicar_status_checkout: 'debitado', email_do_pedido: { ...DADOS_EMAIL, tipo: 'estorno' }, marcar_email_enviado: null } });
+  await app(estorno, COM_EMAIL)(await webhook({ ...EVENTO, status: 'estornado' }));
+  const pedido = estorno.chamadas.find((c) => c.url.endsWith('/email_do_pedido'));
+  assert.equal(pedido.corpo.p_tipo, 'estorno');
+  assert.match(estorno.chamadas.find((c) => c.url.includes('resend')).corpo.subject, /Estorno concluído/);
+
+  const chargeback = falso({ rpcs: { aplicar_status_checkout: 'debitado' } });
+  await app(chargeback, COM_EMAIL)(await webhook({ ...EVENTO, status: 'chargeback' }));
+  assert.equal(chargeback.chamadas.some((c) => c.url.includes('resend') || c.url.endsWith('/email_do_pedido')), false, 'chargeback não manda e-mail de estorno');
+});
+
+test('nome do comprador é escapado no HTML', async () => {
+  const { montarEmail } = await import('../../supabase/functions/sancocore-checkout/emails.js');
+  const { html } = montarEmail({ ...DADOS_EMAIL, nome: '<script>x</script>' });
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;script&gt;/);
+});
+
+test('conciliação reenvia e-mails pendentes quando há chave', async () => {
+  const f = falso({
+    rpcs: {
+      pedidos_para_conciliar: [], arrependimentos_para_reprocessar: [],
+      emails_pendentes: [{ pedido_id: PEDIDO, tipo: 'confirmacao' }],
+      email_do_pedido: DADOS_EMAIL, marcar_email_enviado: null,
+    },
+  });
+  const r = await app(f, COM_EMAIL)(new Request(`${BASE}/conciliar`, { method: 'POST', headers: { 'x-conciliacao-secret': ENV.SANCOCORE_CONCILIACAO_SECRET } }));
+  assert.deepEqual((await r.json()).emails, { enviado: 1 });
 });

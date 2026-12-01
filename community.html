@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunidade — San & Co.</title>
+<meta name="description" content="A comunidade San & Co.: acervo de e-books, ensinamentos e ferramentas para quem constrói negócios.">
+<link rel="icon" href="assets/logo/logo-sanco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sections/community.css">
+</head>
+<body>
+
+<div class="scroll-progress" data-scroll-progress></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="assets/logo/logo-sanco.png" alt="Brasão San & Co.">
+      <span>San <span class="amp">&amp;</span> Co.</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+    <nav class="main-nav">
+      <a href="index.html"><span class="idx">01</span>Home</a>
+      <a href="community.html" aria-current="page"><span class="idx">02</span>Comunidade</a>
+      <a href="empresas.html"><span class="idx">03</span>Empresas</a>
+      <a href="contato.html"><span class="idx">04</span>Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Comunidade</p>
+      <h1>Aprender com quem está construindo.</h1>
+      <p class="page-hero__body">E-books, guias e ensinamentos dos bastidores do ecossistema San &amp; Co. A entrada é gratuita; com o Título de Membro, o acervo inteiro se abre.</p>
+    </div>
+  </section>
+
+  <div class="container cm-grid">
+    <div class="cm-principal">
+
+      <!-- Aviso de volta do pagamento / mensagens gerais -->
+      <div id="cm-aviso" class="cm-aviso" role="status" aria-live="polite" hidden></div>
+
+      <!-- ===== Acervo ===== -->
+      <section class="cm-bloco" aria-labelledby="acervo-titulo">
+        <div class="cm-bloco__head">
+          <h2 id="acervo-titulo">Acervo</h2>
+          <p class="cm-legenda">O que tem cadeado é exclusivo para Membros.</p>
+        </div>
+        <ul id="cm-acervo" class="cm-acervo" aria-live="polite">
+          <li class="cm-vazio">Carregando…</li>
+        </ul>
+        <article id="cm-leitura" class="cm-leitura" hidden tabindex="-1" aria-labelledby="cm-leitura-titulo">
+          <button type="button" class="btn btn-ghost cm-leitura__fechar" data-fechar-leitura>Voltar ao acervo</button>
+          <h3 id="cm-leitura-titulo"></h3>
+          <div id="cm-leitura-corpo" class="cm-leitura__corpo"></div>
+          <p id="cm-leitura-arquivo" hidden><button type="button" class="btn btn-primary" data-baixar>Baixar arquivo</button></p>
+        </article>
+      </section>
+
+      <!-- ===== Minha conta (só logado) ===== -->
+      <section class="cm-bloco" id="cm-minha-conta" aria-labelledby="conta-titulo" hidden>
+        <div class="cm-bloco__head">
+          <h2 id="conta-titulo">Minha conta</h2>
+        </div>
+
+        <h3 class="cm-sub">Pedidos</h3>
+        <div class="cm-tabela-wrap">
+          <table class="cm-tabela">
+            <thead><tr><th scope="col">Data</th><th scope="col">Títulos</th><th scope="col">Valor</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="cm-pedidos"><tr><td colspan="5" class="cm-vazio">Nenhum pedido ainda.</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3 class="cm-sub">Extrato de Títulos</h3>
+        <div class="cm-tabela-wrap">
+          <table class="cm-tabela">
+            <thead><tr><th scope="col">Data</th><th scope="col">Movimento</th><th scope="col">Títulos</th></tr></thead>
+            <tbody id="cm-extrato"><tr><td colspan="3" class="cm-vazio">Sem movimentos.</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3 class="cm-sub">Seus dados</h3>
+        <p class="cm-legenda">Você pode baixar uma cópia de tudo o que guardamos sobre você, ou excluir a sua conta (LGPD, art. 18).</p>
+        <div class="cm-acoes">
+          <button type="button" class="btn btn-secondary" data-exportar>Baixar meus dados</button>
+          <button type="button" class="btn btn-ghost cm-perigo" data-excluir>Excluir minha conta</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="cm-lateral">
+      <!-- ===== Acesso ===== -->
+      <section class="cm-cartao" aria-labelledby="acesso-titulo">
+        <h2 id="acesso-titulo" class="cm-cartao__titulo">Sua conta</h2>
+
+        <div id="cm-deslogado">
+          <p class="cm-legenda">Entre com o seu e-mail. Mandamos um link de acesso — sem senha.</p>
+          <form id="cm-form-login" novalidate>
+            <div class="form-field">
+              <label for="cm-email">E-mail</label>
+              <input type="email" id="cm-email" name="email" required autocomplete="email">
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar link de acesso</button>
+          </form>
+        </div>
+
+        <div id="cm-logado" hidden>
+          <p class="cm-email" id="cm-email-logado"></p>
+          <p class="cm-nivel">Nível: <strong id="cm-nivel">—</strong></p>
+          <p class="cm-saldo"><span id="cm-saldo">0</span> Títulos de Membro</p>
+          <button type="button" class="btn btn-ghost" data-sair>Sair</button>
+        </div>
+      </section>
+
+      <!-- ===== Títulos de Membro ===== -->
+      <section class="cm-cartao cm-oferta" id="titulos" aria-labelledby="oferta-titulo">
+        <h2 id="oferta-titulo" class="cm-cartao__titulo">Título de Membro</h2>
+        <p class="cm-preco"><span id="cm-preco-unit">R$ 2,90</span> <small>por Título</small></p>
+        <form id="cm-form-compra" novalidate>
+          <div class="form-field">
+            <label for="cm-qtd">Quantidade (mínimo <span data-minimo>2</span>)</label>
+            <input type="number" id="cm-qtd" name="quantidade" min="2" max="500" step="1" value="2" inputmode="numeric" required>
+          </div>
+          <p class="cm-total">Total: <strong id="cm-total">R$ 5,80</strong> <small>sem taxas adicionais</small></p>
+          <ul class="cm-resumo">
+            <li>Com 1 Título ou mais, sua conta vira <strong>Membro</strong> e o acervo inteiro se abre.</li>
+            <li>Título de acesso comunitário: pessoal e intransferível, não expira.</li>
+            <li>Não é investimento: não rende, não se valoriza e não dá participação em empresa.</li>
+            <li>Pix ou cartão. O acesso é liberado assim que o pagamento confirma.</li>
+            <li>Você pode desistir em até 7 dias e receber o valor de volta (CDC, art. 49).</li>
+          </ul>
+          <button type="submit" class="btn btn-primary" id="cm-comprar">Comprar Títulos</button>
+          <p class="cm-legenda" id="cm-compra-login">Entre na sua conta para comprar.</p>
+        </form>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a href="index.html" class="brand">
+        <img src="assets/logo/logo-sanco.png" alt="Brasão San & Co.">
+        <span>San <span class="amp">&amp;</span> Co.</span>
+      </a>
+      <p class="footer-tag">Núcleo de engenharia e infraestrutura por trás de um ecossistema de negócios independentes.</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="community.html">Comunidade</a>
+      <a href="empresas.html">Empresas</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </div>
+  <p class="footer-bottom">© 2026 San &amp; Co. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"
+        integrity="sha384-CLZeq1dk8+Uzrs7TVvBUdlFoV5F0DMqgRoeHa8g5wJcuPe5SkVfEvdxB0ZuzlnBQ" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/community.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

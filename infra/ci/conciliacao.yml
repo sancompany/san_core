@@ -1,0 +1,41 @@
+# COLAR EM: .github/workflows/conciliacao.yml
+# Arquivo em .github/workflows/ é escrito à mão pelo dono do repositório (skill leis, 1b).
+#
+# Uma vez por dia, reconsulta no San Checkout os pedidos ainda pendentes (o aviso
+# do webhook pode ter se perdido), encerra os abandonados, repete estornos de
+# arrependimento que ficaram no meio e reenvia e-mails que falharam
+# (docs/funcional.md, "Conciliação").
+#
+# Precisa do secret do REPOSITÓRIO `SANCOCORE_CONCILIACAO_SECRET` (GitHub →
+# Settings → Secrets and variables → Actions), com o MESMO valor do secret de
+# mesmo nome na Edge Function.
+#
+# Falha de propósito quando a conciliação não roda ou acusa erro: o GitHub
+# avisa por e-mail quem é dono do repositório — é o alarme de "a tarefa agendada
+# não rodou" que a Lei 8 pede.
+
+name: Conciliação diária do Checkout
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 06:17 em Brasília
+  workflow_dispatch:        # botão "Run workflow" para rodar à mão
+
+permissions: {}
+
+jobs:
+  conciliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: POST /conciliar
+        env:
+          SEGREDO: ${{ secrets.SANCOCORE_CONCILIACAO_SECRET }}
+          URL: https://wnbztsprmzarexnncchg.supabase.co/functions/v1/sancocore-checkout/conciliar
+        run: |
+          if [ -z "$SEGREDO" ]; then
+            echo "::error::secret SANCOCORE_CONCILIACAO_SECRET não configurado no repositório"; exit 1
+          fi
+          resposta=$(curl -sS --fail-with-body --max-time 240 -X POST -H "x-conciliacao-secret: $SEGREDO" "$URL")
+          echo "$resposta"
+          echo "$resposta" | jq -e '.erros == 0' > /dev/null || { echo "::error::conciliação acusou erros"; exit 1; }
