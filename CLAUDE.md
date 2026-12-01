@@ -13,7 +13,7 @@ Projeto da San & Co. Segue as leis do plugin `san-co`.
 
 ## Classificação
 Projeto, não estrutura. Consome o San Checkout, o Cloudflare (Pages, DNS e Access) e o Workspace.
-Banco próprio (Supabase `san_core`). Rigor: topo da escala (dinheiro, dado de terceiro, vida longa).
+Banco: schema `sancocore` no projeto Supabase da Mostraí (compartilhado, decisão do dono de 01/12/2026 — `CONSTRAINTS.md` §4). Rigor: topo da escala (dinheiro, dado de terceiro, vida longa).
 
 ## Estado na esteira
 Estação atual: 4 (Contratos), Etapa 1 (Banco), aberta em 27/11/2026.
@@ -33,5 +33,4 @@ Falta para fechar a atual: ver "Etapa 1" em `docs/pendencias.md`.
 Uma violação segue o ciclo da skill `leis`: corrige ou vira exceção registrada no `CONSTRAINTS.md`.
 
 ## Pendências que bloqueiam a esteira
-- Projeto Supabase não criado (plano Free no limite de 2 projetos)
 - Workflow de CI não colado em `.github/workflows/`

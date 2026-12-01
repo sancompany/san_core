@@ -4,8 +4,12 @@
 
 - [x] Migration `supabase/migrations/20261127000100_base.sql`
 - [x] Testes de saldo, nível e RLS passando (`tests/db/run.sh`, Postgres 16)
-- [ ] Projeto Supabase `san_core` criado. **Bloqueado: só o dono resolve** (abaixo)
-- [ ] Migration aplicada no projeto, e advisors de segurança e performance limpos
+- [x] Banco: schema `sancocore` no projeto Supabase da Mostraí (decisão do dono, 01/12/2026)
+- [x] Migrations aplicadas em 01/12/2026 no projeto compartilhado (`sancocore_base` e
+      `sancocore_rls_initplan`, depois do backup do banco). Advisors do `sancocore`: segurança
+      só com o INFO esperado (`webhook_eventos` sem política: só `service_role`); performance
+      só com "índice ainda não usado" (tabelas vazias). Mostraí e TICK conferidas idênticas antes
+      e depois (impressão digital de tabelas, funções, políticas e privilégios)
 - [ ] CI verde em Postgres 17 (precisa do workflow colado pelo dono)
 - [ ] `docs/funcional.md`, antes de construir as telas (Etapas 2 e 3)
 
@@ -23,18 +27,15 @@
 
 ## Só o dono faz
 
-1. **Projeto Supabase.** A organização "San & Co" está no plano Free, que
-   permite 2 projetos ativos, e os 2 já existem (MostrAi e San_Checkout).
-   Escolha uma saída:
-   - assinar o Pro em supabase.com/dashboard/org/fphbzkrzgijqzpqzvshh/billing;
-   - ou pausar um dos dois projetos.
-
-   Depois, crie o `san_core` em `sa-east-1` ou me autorize a criar. Nesta
-   sessão, a criação foi bloqueada pela política de permissões.
-2. **CI.** Copie `infra/ci/ci.yml` para `.github/workflows/ci.yml` (pelo
+1. **Data API (antes da Etapa 3).** No painel do projeto MostrAi →
+   Project Settings → Data API → Exposed schemas, acrescentar `sancocore`
+   (sem tirar `public`). Sem isso o site do Core não alcança as tabelas.
+2. **Termos com a cláusula do Título** (`CONSTRAINTS.md` §1) e revisão
+   jurídica antes da divulgação.
+3. **CI.** Copie `infra/ci/ci.yml` para `.github/workflows/ci.yml` (pelo
    site do GitHub: Add file → Create new file).
-3. **Cloudflare.** Configure a origem do `www` e coloque `/admin/*` atrás
+4. **Cloudflare.** Configure a origem do `www` e coloque `/admin/*` atrás
    do Access.
-4. **Etapa 2.** Cadastre este projeto como contratante no painel do San
+5. **Etapa 2.** Cadastre este projeto como contratante no painel do San
    Checkout (API.md §2).
-5. **Etapa 4.** Forneça a chave da API da Claude.
+6. **Etapa 4.** Forneça a chave da API da Claude.

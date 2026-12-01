@@ -26,3 +26,10 @@ grant usage on schema public to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+
+-- O banco é compartilhado com a Mostraí (schema public): um objeto dela, com
+-- os privilégios que ela tem, para o teste de isolamento provar que a
+-- migration do Core não mexe em nada fora do schema `sancocore`.
+create table public.mostrai_existente (id integer primary key);
+grant select on public.mostrai_existente to anon, authenticated;
+create function public.mostrai_funcao() returns integer language sql as $$ select 1 $$;
