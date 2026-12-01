@@ -20,7 +20,7 @@ Estação atual: 5 (Construção), Etapa 3 (Comunidade), aberta em 01/12/2026. E
 Fechadas:
 - 1 Escopo: spec validada pelo dono em 27/11/2026 · evidência: `docs/specs/2026-11-27-plataforma-passes.md`
 - 2 Fronteiras: classificação e hospedagem · evidência: spec §5
-- 3 Fundação: repositório, `.gitignore`, testes e CI (`.github/workflows/`) · falta CI verde num push real
+- 3 Fundação: repositório, `.gitignore`, testes e CI · evidência: CI verde no PR #4 (`47a2745`), Postgres 17
 Falta para fechar a atual: ver "Etapa 3" em `docs/pendencias.md`.
 
 ## Mapa de caminhos

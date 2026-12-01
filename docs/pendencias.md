@@ -9,7 +9,7 @@
       privilégios; `242948e0…`, 2.918 itens em 01/12/2026). Lista no banco:
       `select * from supabase_migrations.schema_migrations`.
 - [x] Workflow de CI em `.github/workflows/ci.yml` (banco em Postgres 17 + funções + gitleaks)
-- [ ] CI verde num push real — roda no próximo PR
+- [x] CI verde num push real (01/12/2026, PR #4, commit `47a2745`): banco em Postgres 17, funções e gitleaks
 
 Avisos do advisor de segurança que são **esperados**: `tem_papel` e `nivel_do_usuario`
 (lints 0028/0029; as políticas de RLS as chamam com o papel de quem consulta e elas só
