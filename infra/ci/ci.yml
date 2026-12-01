@@ -33,6 +33,16 @@ jobs:
           PGURL: postgresql://postgres:postgres@localhost:5432/postgres
         run: tests/db/run.sh
 
+  funcoes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes da Edge Function do Checkout
+        run: node --test tests/functions/*.test.mjs
+
   segredos:
     runs-on: ubuntu-latest
     steps:

@@ -12,6 +12,9 @@ migration; ainda não está em produção.
 | Extrato de passes | Membro | Saldo e nível | `passes_ledger` | — | 5 anos (fiscal) | Mesmo que pedidos | Obrigação legal |
 | Produtos da vitrine (título, descrição, link) | Membro | Divulgação | `produtos_comunidade` | Público, quando aprovado | Até o Membro remover | Apagado com a conta | Execução de contrato |
 | IP e user-agent de login | Conta | Segurança e Marco Civil (6 meses) | Logs do Supabase Auth | — | **A definir:** o Marco Civil exige 6 meses e o log do Supabase não garante isso sozinho | — | Obrigação legal |
+| Nome e e-mail do comprador, enviados ao Checkout no `GET /pedido` | Comprador | Pré-preencher a tela de pagamento | Lidos de `profiles`/`auth.users`, não copiados | San Checkout / Asaas | Conforme o Checkout | — | Execução de contrato |
+| Arrependimentos (pedido, data, resultado do estorno) | Comprador | Direito de arrependimento (CDC art. 49) e prova de que foi atendido | `arrependimentos` | San Checkout (o pedido de estorno) | 5 anos, como o pedido | Mesmo que pedidos | Obrigação legal |
+| Eventos do Checkout (payload do webhook) | Comprador | Idempotência e auditoria de pagamento | `webhook_eventos` | — | 5 anos (fiscal) | Mesmo que pedidos | Obrigação legal |
 | CPF, telefone, endereço | Comprador | Cobrança | **Só no San Checkout / Asaas**; este projeto não guarda | Asaas | Conforme o Checkout | — | Execução de contrato |
 
 ## Subprocessadores

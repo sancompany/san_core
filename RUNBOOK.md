@@ -21,3 +21,21 @@ O Cloudflare Pages guarda cada deploy. No painel, abra Workers & Pages →
   TICK e Core juntos. Nunca rodar `revoke`/`grant` fora de `in schema sancocore`.
 - Toda tabela nova: ligar RLS e revogar os privilégios padrão que o Supabase dá a
   `anon`/`authenticated` (o topo da migration base explica).
+
+## Pagamentos (San Checkout)
+
+- **Onde olhar:** logs da Edge Function `sancocore-checkout` (painel Supabase → Edge Functions →
+  Logs; cada webhook registra `pedidoId`, `status` e o resultado) e a tabela
+  `sancocore.webhook_eventos` (`resultado` diz o que cada aviso fez).
+- **Fila humana:** `select * from sancocore.escalonamentos where status <> 'resolvido'`. Valor
+  divergente, duplicidade, chargeback, estorno parcial, baixa desfeita e arrependimento que o
+  estorno automático não concluiu chegam aqui. Resolver no painel do Checkout/Asaas e marcar
+  `resolvido`.
+- **Estorno manual** (o que a fila pede): pelo painel do San Checkout ou
+  `POST https://api.sancocore.com.br/api/checkout/estornar` com a chave do contratante. O webhook
+  `estornado` debita os Títulos sozinho.
+- **Aviso perdido:** a conciliação (`POST …/sancocore-checkout/conciliar` com o header
+  `X-Conciliacao-Secret`) reconsulta os pendentes; pode ser chamada à mão a qualquer hora.
+- **Desligar a integração em emergência:** apagar o secret `SANCOCORE_CHECKOUT_KEY` da função — tudo passa a
+  responder 503 e o Checkout para de conseguir cobrar pedidos novos. Reverter a função: publicar a
+  versão anterior do repositório.

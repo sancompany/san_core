@@ -13,7 +13,7 @@ do $$ begin
                       where n.nspname = 'public' and t.typname = 'papel'), 'tipo papel fora do public';
   -- As 12 tabelas do Core estão no sancocore, todas com RLS.
   assert (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
-           where n.nspname = 'sancocore' and c.relkind = 'r') = 12, '12 tabelas no sancocore';
+           where n.nspname = 'sancocore' and c.relkind = 'r') = 13, '13 tabelas no sancocore';
   assert (select bool_and(c.relrowsecurity) from pg_class c join pg_namespace n on n.oid = c.relnamespace
            where n.nspname = 'sancocore' and c.relkind = 'r'), 'RLS em todas';
   -- Os privilégios da Mostraí seguem como estavam.
