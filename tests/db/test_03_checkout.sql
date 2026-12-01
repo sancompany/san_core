@@ -127,6 +127,11 @@ begin
   assert sancocore.aplicar_status_checkout(teste.evento(p, 'confirmado', 5.80, '{"tipo":"assinatura"}'), gen_random_uuid()) = 'ignorado_tipo', 'assinatura';
   assert sancocore.aplicar_status_checkout(teste.evento(gen_random_uuid(), 'confirmado', 5.80), gen_random_uuid()) = 'pedido_desconhecido', 'desconhecido';
   assert sancocore.aplicar_status_checkout('{"pedidoId":"nao-e-uuid","status":"confirmado"}', gen_random_uuid()) = 'pedido_desconhecido', 'id inválido';
+  -- Confirmação sem valor não credita (revisão do PR #3).
+  assert sancocore.aplicar_status_checkout(jsonb_build_object('tipo','pedido','pedidoId',p,'status','confirmado'),
+                                           gen_random_uuid()) = 'valor_ausente', 'sem valor';
+  assert (select status from sancocore.pedidos where id = p) = 'pendente', 'segue pendente';
+  assert exists (select 1 from sancocore.escalonamentos where origem_id = p::text and resumo like '%sem valorComDesconto%'), 'na fila';
   assert sancocore.aplicar_status_checkout(teste.evento(p, 'vencido', 5.80), gen_random_uuid()) = 'cancelado', 'vencido cancela';
   -- Pagou depois de cancelado: quem pagou recebe.
   assert sancocore.aplicar_status_checkout(teste.evento(p, 'confirmado', 5.80, '{"pagamentoDuplicado":true,"duplicadoCom":["pay_x"]}'),
