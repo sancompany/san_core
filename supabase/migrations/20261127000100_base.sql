@@ -298,6 +298,7 @@ create trigger produtos_comunidade_editado before update on sancocore.produtos_c
 -- se retira o que o cliente não deve fazer, e o RLS decide linha a linha.
 -- ---------------------------------------------------------------------------
 revoke all on all tables in schema sancocore from anon, authenticated;
+revoke all on all sequences in schema sancocore from anon, authenticated;
 revoke execute on all functions in schema sancocore from public, anon, authenticated;
 -- As rotinas do servidor (webhook do Checkout, agente) usam service_role: tudo aqui.
 grant all on all tables in schema sancocore to service_role;
