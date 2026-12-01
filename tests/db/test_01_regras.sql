@@ -88,12 +88,32 @@ select teste.espera_erro($$insert into sancocore.passes_ledger (user_id, pedido_
   values ('bbbbbbbb-0000-0000-0000-000000000002', '90000000-0000-0000-0000-000000000002', 3, 'compra')$$, 'outra conta');
 rollback;
 
+-- 1d. Só pedido pago credita; só pedido estornado debita (achado da revisão do PR #1).
+begin;
+insert into sancocore.pedidos (id, user_id, preco_id, passes, valor, isentar_taxa)
+  select '90000000-0000-0000-0000-000000000003', :A, id, 2, 5.80, true from sancocore.precos_passe where ativo;
+select teste.espera_erro($$insert into sancocore.passes_ledger (user_id, pedido_id, quantidade, tipo)
+  values ('aaaaaaaa-0000-0000-0000-000000000001', '90000000-0000-0000-0000-000000000003', 2, 'compra')$$, 'exige pedido pago');
+update sancocore.pedidos set status = 'cancelado' where id = '90000000-0000-0000-0000-000000000003';
+select teste.espera_erro($$insert into sancocore.passes_ledger (user_id, pedido_id, quantidade, tipo)
+  values ('aaaaaaaa-0000-0000-0000-000000000001', '90000000-0000-0000-0000-000000000003', 2, 'compra')$$, 'exige pedido pago');
+do $$ begin
+  assert (select nivel_atual from sancocore.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001') = 0,
+         'pedido não pago não promove a Membro';
+end $$;
+rollback;
+-- Estorno com o pedido ainda pago é recusado.
+select teste.espera_erro($$insert into sancocore.passes_ledger (user_id, pedido_id, quantidade, tipo)
+  values ('bbbbbbbb-0000-0000-0000-000000000002', '90000000-0000-0000-0000-000000000001', -2, 'estorno')$$, 'exige pedido estornado');
+
 -- 2. Webhook repetido não credita duas vezes.
 select teste.espera_erro($$insert into sancocore.passes_ledger (user_id, pedido_id, quantidade, tipo)
   values ('bbbbbbbb-0000-0000-0000-000000000002', '90000000-0000-0000-0000-000000000001', 2, 'compra')$$, 'unique');
 
 -- 3. Estorno zera o saldo e rebaixa para Gratuito; o lançamento original continua lá.
+--    Fluxo do webhook: marca o pedido como estornado e lança, na mesma transação.
 begin;
+update sancocore.pedidos set status = 'estornado' where id = '90000000-0000-0000-0000-000000000001';
 insert into sancocore.passes_ledger (user_id, pedido_id, quantidade, tipo)
   values (:B, '90000000-0000-0000-0000-000000000001', -2, 'estorno');
 do $$ begin

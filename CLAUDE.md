@@ -27,6 +27,7 @@ Falta para fechar a atual: ver "Etapa 1" em `docs/pendencias.md`.
 - Páginas: `index.html`, `empresas.html`, `contato.html`, `admin/index.html` · deploy: Cloudflare Pages; `_redirects` protege os docs
 - Estilos: `css/variables.css` (tokens), `css/main.css`, `css/sections/` · scripts: `js/`
 - Banco: `supabase/migrations/` · testes: `tests/db/` (`tests/db/run.sh`)
+- Integração com o Checkout: `supabase/functions/sancocore-checkout/` (lógica em `handler.js`) · testes: `tests/functions/`
 - CI (a colar): `infra/ci/ci.yml` → `.github/workflows/ci.yml`
 
 ## Conformidade
