@@ -68,8 +68,11 @@ Consequências a conhecer:
 
 ## 5. Arquitetura (aprovada)
 
-- **Projeto Supabase próprio** `san_core` em `sa-east-1`, com Auth,
-  Postgres com RLS, Storage, Edge Functions e `pg_cron`. O front continua
+- **Supabase compartilhado com a Mostraí** (projeto `wnbztsprmzarexnncchg`,
+  `sa-east-1`; decisão do dono de 01/12/2026, `CONSTRAINTS.md` §4), no
+  **schema `sancocore`**, com Auth, Postgres com RLS, Storage, Edge
+  Functions e `pg_cron`. Na interface e nos Termos o passe se chama
+  **Título de Membro** (`CONSTRAINTS.md` §1). O front continua
   estático no Cloudflare Pages.
 - **Pagamento pelo San Checkout** no modelo pull. O id do pedido é UUID.
 - **Papéis de equipe em `user_roles`** (N:N): `ai_agent`, `editor`,

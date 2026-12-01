@@ -1,7 +1,7 @@
 # San & Co. Core
 
 O site `sancocore.com.br`: apresentação da San & Co. e a plataforma de
-Passes de Acesso. O escopo está em `docs/specs/2026-11-27-plataforma-passes.md`.
+Títulos de Membro (no banco, `passes`). O escopo está em `docs/specs/2026-11-27-plataforma-passes.md`.
 
 ## Como roda
 
@@ -9,7 +9,8 @@ Passes de Acesso. O escopo está em `docs/specs/2026-11-27-plataforma-passes.md`
   Pages (projeto `san-core`) a cada push. Push na `main` publica em
   produção; cada branch ganha um preview em `*.san-core.pages.dev`.
   `_redirects` impede que os documentos internos sejam servidos.
-- **Banco:** Supabase. O schema está em `supabase/migrations/`.
+- **Banco:** schema `sancocore` no projeto Supabase da Mostraí (compartilhado;
+  `CONSTRAINTS.md` §4). As migrations estão em `supabase/migrations/`.
 
 ## Testes
 
