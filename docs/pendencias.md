@@ -5,7 +5,11 @@
 - [x] Migration `supabase/migrations/20261127000100_base.sql`
 - [x] Testes de saldo, nível e RLS passando (`tests/db/run.sh`, Postgres 16)
 - [x] Banco: schema `sancocore` no projeto Supabase da Mostraí (decisão do dono, 01/12/2026)
-- [ ] Migration aplicada no projeto, e advisors de segurança e performance limpos
+- [x] Migrations aplicadas em 01/12/2026 no projeto compartilhado (`sancocore_base` e
+      `sancocore_rls_initplan`, depois do backup do banco). Advisors do `sancocore`: segurança
+      só com o INFO esperado (`webhook_eventos` sem política: só `service_role`); performance
+      só com "índice ainda não usado" (tabelas vazias). Mostraí e TICK conferidas idênticas antes
+      e depois (impressão digital de tabelas, funções, políticas e privilégios)
 - [ ] CI verde em Postgres 17 (precisa do workflow colado pelo dono)
 - [ ] `docs/funcional.md`, antes de construir as telas (Etapas 2 e 3)
 
