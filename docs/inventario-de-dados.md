@@ -15,6 +15,8 @@ migration; ainda não está em produção.
 | Nome e e-mail do comprador, enviados ao Checkout no `GET /pedido` | Comprador | Pré-preencher a tela de pagamento | Lidos de `profiles`/`auth.users`, não copiados | San Checkout / Asaas | Conforme o Checkout | — | Execução de contrato |
 | Arrependimentos (pedido, data, resultado do estorno) | Comprador | Direito de arrependimento (CDC art. 49) e prova de que foi atendido | `arrependimentos` | San Checkout (o pedido de estorno) | 5 anos, como o pedido | Mesmo que pedidos | Obrigação legal |
 | Eventos do Checkout (payload do webhook) | Comprador | Idempotência e auditoria de pagamento | `webhook_eventos` | — | 5 anos (fiscal) | Mesmo que pedidos | Obrigação legal |
+| E-mail transacional (confirmação e estorno) | Comprador | Confirmação da compra (Decreto 7.962) e aviso de estorno | Enviado pelo Resend; o Core guarda só a data de envio (`pedidos.email_*_em`) | Resend | Conforme o Resend | — | Execução de contrato |
+| Pedidos do titular (exportação, exclusão) | Conta | Registro de requerimentos (LGPD art. 18) | `solicitacoes_titular` | — | 5 anos | Fica, ligado ao id anonimizado | Obrigação legal |
 | CPF, telefone, endereço | Comprador | Cobrança | **Só no San Checkout / Asaas**; este projeto não guarda | Asaas | Conforme o Checkout | — | Execução de contrato |
 
 ## Subprocessadores
@@ -24,4 +26,6 @@ migration; ainda não está em produção.
 | Supabase (AWS) | Banco, Auth, Storage, funções | São Paulo (`sa-east-1`) | Não |
 | Cloudflare | Hospedagem do site, DNS, Access | Global | Sim: logs de acesso |
 | San Checkout / Asaas | Pagamento | Brasil | Não |
+| Resend | E-mail transacional | EUA | **Sim**: e-mail, nome e resumo da compra. Precisa constar na Política |
+| jsDelivr (CDN do supabase-js) | Biblioteca do site | Global | Sim: o navegador do visitante baixa o arquivo (IP e user-agent) |
 | Anthropic (API da Claude) | Rotinas do Cláudio (Etapa 4) | EUA | **Sim**, quando o agente processa a mensagem ou a conta do membro. Precisa constar na Política |

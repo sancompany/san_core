@@ -16,22 +16,22 @@ Projeto, não estrutura. Consome o San Checkout, o Cloudflare (Pages, DNS e Acce
 Banco: schema `sancocore` no projeto Supabase da Mostraí (compartilhado, decisão do dono de 01/12/2026 — `CONSTRAINTS.md` §4). Rigor: topo da escala (dinheiro, dado de terceiro, vida longa).
 
 ## Estado na esteira
-Estação atual: 4 (Contratos), Etapa 1 (Banco), aberta em 27/11/2026.
+Estação atual: 5 (Construção), Etapa 3 (Comunidade), aberta em 01/12/2026. Etapas 1 e 2 no ar, inertes até os secrets.
 Fechadas:
 - 1 Escopo: spec validada pelo dono em 27/11/2026 · evidência: `docs/specs/2026-11-27-plataforma-passes.md`
 - 2 Fronteiras: classificação e hospedagem · evidência: spec §5
-- 3 Fundação: aberta com exceção. Repositório, `.gitignore` e testes existem; o CI está pronto, mas falta o dono colar o workflow (`infra/ci/ci.yml`)
-Falta para fechar a atual: ver "Etapa 1" em `docs/pendencias.md`.
+- 3 Fundação: repositório, `.gitignore`, testes e CI (`.github/workflows/`) · falta CI verde num push real
+Falta para fechar a atual: ver "Etapa 3" em `docs/pendencias.md`.
 
 ## Mapa de caminhos
-- Páginas: `index.html`, `empresas.html`, `contato.html`, `admin/index.html` · deploy: Cloudflare Pages; `_redirects` protege os docs
-- Estilos: `css/variables.css` (tokens), `css/main.css`, `css/sections/` · scripts: `js/`
+- Páginas: `index.html`, `community.html`, `empresas.html`, `contato.html`, `admin/index.html` · deploy: Cloudflare Pages; `_redirects` protege os docs
+- Estilos: `css/variables.css` (tokens), `css/main.css`, `css/sections/` · scripts: `js/` (config pública em `js/config.js`)
 - Banco: `supabase/migrations/` · testes: `tests/db/` (`tests/db/run.sh`)
-- Integração com o Checkout: `supabase/functions/sancocore-checkout/` (lógica em `handler.js`) · testes: `tests/functions/`
-- CI (a colar): `infra/ci/ci.yml` → `.github/workflows/ci.yml`
+- Edge Functions: `supabase/functions/sancocore-checkout/` (Checkout e e-mail) e `sancocore-conta/` (LGPD, acervo) · testes: `tests/functions/`
+- CI e conciliação diária: `.github/workflows/`
 
 ## Conformidade
 Uma violação segue o ciclo da skill `leis`: corrige ou vira exceção registrada no `CONSTRAINTS.md`.
 
 ## Pendências que bloqueiam a esteira
-- Workflow de CI não colado em `.github/workflows/`
+- Termos de Uso e Política publicados antes do merge da Etapa 3 (o merge abre a venda)

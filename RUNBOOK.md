@@ -39,3 +39,11 @@ O Cloudflare Pages guarda cada deploy. No painel, abra Workers & Pages →
 - **Desligar a integração em emergência:** apagar o secret `SANCOCORE_CHECKOUT_KEY` da função — tudo passa a
   responder 503 e o Checkout para de conseguir cobrar pedidos novos. Reverter a função: publicar a
   versão anterior do repositório.
+
+## E-mail e conta
+
+- **E-mail não chegou:** logs da `sancocore-checkout` mostram `email: desligado` (sem chave), `falhou`
+  (Resend recusou; o motivo vem junto) ou nada (o pedido não estava no estado certo). A conciliação
+  reenvia por 7 dias. `select id, email_confirmacao_em from sancocore.pedidos where status = 'pago'`.
+- **Exclusão de conta pela metade** (perfil anonimizado, login ainda ativo): a pessoa pode clicar de
+  novo, ou o admin bloqueia em Authentication → Users. `select * from sancocore.solicitacoes_titular`.

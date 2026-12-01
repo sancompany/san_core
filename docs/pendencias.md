@@ -1,73 +1,87 @@
 # Pendências
 
-## Etapa 1 — Banco (aberta)
+## Etapa 1 — Banco
 
-- [x] Migration `supabase/migrations/20261127000100_base.sql`
-- [x] Testes de saldo, nível e RLS passando (`tests/db/run.sh`, Postgres 16)
+- [x] Migrations e testes de saldo, nível e RLS (`tests/db/run.sh`)
 - [x] Banco: schema `sancocore` no projeto Supabase da Mostraí (decisão do dono, 01/12/2026)
-- [x] Migrations aplicadas em 01/12/2026 no projeto compartilhado (`sancocore_base` e
-      `sancocore_rls_initplan`, depois do backup do banco). Advisors do `sancocore`: segurança
-      só com o INFO esperado (`webhook_eventos` sem política: só `service_role`); performance
-      só com "índice ainda não usado" (tabelas vazias). Mostraí e TICK conferidas idênticas antes
-      e depois (impressão digital de tabelas, funções, políticas e privilégios)
-- [x] `sancocore_ledger_exige_pedido_pago` aplicada em 01/12/2026 (achado da revisão do PR #1):
-      compra só credita pedido `pago`, estorno só debita pedido `estornado`. Core vazio na hora
-      (0 pedidos, 0 lançamentos); impressão digital da Mostraí e TICK idêntica antes e depois
-      (`242948e0…`, 2.918 itens). Advisor de segurança passou a listar `tem_papel` e
-      `nivel_do_usuario` como `security definer` executáveis por `anon`/`authenticated`
-      (lints 0028/0029): **esperado** — as políticas de RLS chamam essas funções com o papel de
-      quem consulta, e elas só respondem sobre a própria conta (`auth.uid()`)
-- [ ] CI verde em Postgres 17 (precisa do workflow colado pelo dono)
-- [x] `docs/funcional.md` (criado na Etapa 2)
+- [x] Migrations aplicadas no projeto compartilhado, sempre conferindo que a Mostraí e a TICK
+      ficaram idênticas antes e depois (impressão digital de funções, políticas, RLS e
+      privilégios; `242948e0…`, 2.918 itens em 01/12/2026). Lista no banco:
+      `select * from supabase_migrations.schema_migrations`.
+- [x] Workflow de CI em `.github/workflows/ci.yml` (banco em Postgres 17 + funções + gitleaks)
+- [ ] CI verde num push real — roda no próximo PR
 
-## Etapa 2 — Checkout (aberta em 01/12/2026, a pedido do dono com o CI da Etapa 1 ainda por colar)
+Avisos do advisor de segurança que são **esperados**: `tem_papel` e `nivel_do_usuario`
+(lints 0028/0029; as políticas de RLS as chamam com o papel de quem consulta e elas só
+respondem sobre a própria conta), `criar_pedido` e `registrar_exportacao` (0029; portas do
+membro, usam `auth.uid()`), `webhook_eventos` sem política (só `service_role`).
 
-- [x] Migration `20261201000300_checkout.sql`: `criar_pedido`, `pedido_para_checkout`,
-      `aplicar_status_checkout`, arrependimento, conciliação; testes em `tests/db/test_03_checkout.sql`
-- [x] Edge Function `sancocore-checkout` (`supabase/functions/`), testes em `tests/functions/`
-- [x] Migration `sancocore_checkout` aplicada e função `sancocore-checkout` publicada (v1,
-      `verify_jwt` desligado: a função se autentica sozinha) em 01/12/2026. Core vazio na hora;
-      Mostraí e TICK idênticas antes e depois (`242948e0…`, 2.918 itens). Sem secrets, todas as
-      rotas respondem 503 no ar (conferido). Advisor novo: `criar_pedido` executável por
-      `authenticated` (lint 0029) — **esperado**, é a única porta do membro e usa `auth.uid()`
-- [ ] Secrets da função configurados e contratante cadastrado no Checkout (abaixo, "Só o dono faz")
-- [ ] Agendamento diário da conciliação (decisão do dono: `pg_cron` é extensão do banco inteiro)
-- [ ] E-mail de confirmação da compra ao comprador (CDC; o Checkout não manda) — precisa de
-      provedor de e-mail; antes de abrir a venda
+## Etapa 2 — Checkout
+
+- [x] Pedido, webhook idempotente, conciliação e arrependimento (CDC) — `docs/funcional.md`
+- [x] Achados das revisões do PR #1 e do PR #3 corrigidos e aplicados
+- [x] Edge Function `sancocore-checkout` publicada; sem secrets, responde 503 (conferido no ar)
+- [x] Workflow da conciliação diária em `.github/workflows/conciliacao.yml`
+- [x] E-mail de confirmação da compra e do estorno via Resend (desligado até a chave existir)
+- [ ] Secrets da função e contratante cadastrado no Checkout ("Só o dono faz", 1 e 2)
+- [ ] Os seis passos do API.md §11 com Pix real de R$ 5,80, incluindo o arrependimento
 - [ ] Nota fiscal por venda — antes de abrir a venda (contador)
-- [ ] Os seis passos do API.md §11 com pagamento real de valor baixo (Pix), incluindo estorno
-      pelo arrependimento, depois dos secrets
+
+## Etapa 3 — Comunidade (aberta em 01/12/2026)
+
+- [x] `/community`: acesso por link mágico, nível, compra, acervo com cadeado, pedidos com
+      "Desistir da compra", extrato, exportar dados e excluir conta (LGPD)
+- [x] Oferta na home e "Comunidade" no menu
+- [x] Edge Function `sancocore-conta` (excluir conta; link do arquivo do acervo) publicada
+- [ ] Auth do Supabase configurado para o site ("Só o dono faz", 3)
+- [ ] Bucket do acervo (decisão do dono, "Só o dono faz", 5) — sem ele, o acervo mostra só texto
+- [ ] Conteúdo do acervo publicado (texto ou arquivos)
+- [ ] **Termos de Uso e Política de Privacidade publicados antes do merge do PR da Etapa 3**: o
+      merge publica a oferta e o cadastro em `sancocore.com.br` (skill `leis`: nada é divulgado
+      nem aberto a terceiros antes dos documentos). Até lá, testar pelo preview da branch.
 
 ## Achados da auditoria de 27/11/2026
 
-- `www.sancocore.com.br` responde **522**: a origem do `www` não está
-  configurada no Cloudflare.
-- `/admin/` está público, sem Cloudflare Access. É obrigatório antes de o
-  login virar real.
+- `www.sancocore.com.br` responde **522**: a origem do `www` não está configurada no Cloudflare.
+- `/admin/` está público, sem Cloudflare Access. É obrigatório antes de o login virar real.
 - `js/contato.js` descarta a mensagem e mostra "enviado".
 - Endereço inexistente responde 200 com a home: falta uma página 404.
-- Não há Termos de Uso nem Política de Privacidade.
-- O log de IP de login por 6 meses (Marco Civil) não está garantido
-  (`docs/inventario-de-dados.md`).
+- No celular, o diagrama da home empilha todos os projetos sob o núcleo e impede o clique.
+- O log de IP de login por 6 meses (Marco Civil) não está garantido (`docs/inventario-de-dados.md`).
 
 ## Só o dono faz
 
-1. ~~**Data API.**~~ Feito pelo dono em 01/12/2026: `sancocore` exposto.
-2. **Termos com a cláusula do Título** (`CONSTRAINTS.md` §1) e revisão
-   jurídica antes da divulgação.
-3. **CI.** Copie `infra/ci/ci.yml` para `.github/workflows/ci.yml` (pelo
-   site do GitHub: Add file → Create new file).
-4. **Cloudflare.** Configure a origem do `www` e coloque `/admin/*` atrás
-   do Access.
-5. **Etapa 2 — ligar o Checkout.** Ordem: cadastrar o contratante, depois os secrets.
-   - Painel do San Checkout (`/admin.html`) → novo contratante:
-     id `sancocore`; apiBaseUrl
-     `https://wnbztsprmzarexnncchg.supabase.co/functions/v1/sancocore-checkout`;
-     webhookUrl `…/sancocore-checkout/webhook`; métodos Pix e cartão;
-     `retornoDominios` `https://sancocore.com.br`. Guardar a `api_key` que ele devolve.
-   - Supabase (projeto MostrAi) → Edge Functions → Secrets: `SANCOCORE_CHECKOUT_KEY` (a `api_key`),
-     `SANCOCORE_CHECKOUT_API_URL` = `https://api.sancocore.com.br`, `SANCOCORE_CHECKOUT_CONTRATANTE_ID` =
-     `sancocore`, `SANCOCORE_CONCILIACAO_SECRET` (aleatório, `openssl rand -hex 32`), `SANCOCORE_SITE_ORIGINS` =
-     `https://sancocore.com.br`. `SUPABASE_URL`, `SUPABASE_ANON_KEY` e
-     `SUPABASE_SERVICE_ROLE_KEY` o Supabase já injeta.
-6. **Etapa 4.** Forneça a chave da API da Claude.
+1. **Cadastrar o contratante no San Checkout** (`/admin.html`): id `sancocore`; apiBaseUrl
+   `https://wnbztsprmzarexnncchg.supabase.co/functions/v1/sancocore-checkout`; webhookUrl
+   `…/sancocore-checkout/webhook`; métodos Pix e cartão; `retornoDominios`
+   `https://sancocore.com.br` e `https://ccr-82e0cbd7-rm2g7s.san-core.pages.dev` (o preview, para
+   o teste). Guardar a `api_key` gerada.
+2. **Secrets da Edge Function** (Supabase, projeto MostrAi → Edge Functions → Secrets):
+
+   | Secret | Valor |
+   |---|---|
+   | `SANCOCORE_CHECKOUT_KEY` | a `api_key` do passo 1 |
+   | `SANCOCORE_CHECKOUT_API_URL` | `https://api.sancocore.com.br` |
+   | `SANCOCORE_CHECKOUT_CONTRATANTE_ID` | `sancocore` |
+   | `SANCOCORE_CONCILIACAO_SECRET` | aleatório; o mesmo valor vai no secret do GitHub abaixo |
+   | `SANCOCORE_SITE_ORIGINS` | `https://sancocore.com.br,https://ccr-82e0cbd7-rm2g7s.san-core.pages.dev` |
+   | `SANCOCORE_RESEND_API_KEY` | chave do Resend (depois do domínio verificado, item 4) |
+   | `SANCOCORE_EMAIL_FROM` | `San & Co. Core <nao-responda@sancocore.com.br>` |
+   | `SANCOCORE_EMAIL_REPLY_TO` | o e-mail de atendimento (opcional) |
+   | `SANCOCORE_FORNECEDOR` | razão social, CNPJ **e endereço** (Decreto 7.962, art. 2º); sem ele, sai razão social e CNPJ |
+   | `SANCOCORE_TERMOS_URL` | o endereço dos Termos, quando publicados |
+
+   E no GitHub (Settings → Secrets and variables → Actions): `SANCOCORE_CONCILIACAO_SECRET`, mesmo
+   valor.
+3. **Auth do Supabase** (projeto MostrAi → Authentication → URL Configuration): Site URL
+   `https://sancocore.com.br`; Redirect URLs `https://sancocore.com.br/community` e
+   `https://ccr-82e0cbd7-rm2g7s.san-core.pages.dev/community`. Em Authentication → SMTP, ligar o
+   SMTP do Resend (o padrão do Supabase manda poucos e-mails por hora).
+4. **Resend**: criar a conta, verificar o domínio `sancocore.com.br` (registros DNS no Cloudflare)
+   e gerar a chave.
+5. **Bucket do acervo**: criar o bucket privado `sancocore-acervo` é um objeto fora do schema
+   `sancocore` (Storage do projeto compartilhado) — exceção ao `CONSTRAINTS.md` §4 que só o dono
+   aprova.
+6. **Termos com a cláusula do Título** (`CONSTRAINTS.md` §1) e revisão jurídica antes da divulgação.
+7. **Cloudflare**: origem do `www` e `/admin/*` atrás do Access.
+8. **Etapa 4**: chave da API da Claude.

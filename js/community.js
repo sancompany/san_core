@@ -292,7 +292,10 @@
     else if ('sair' in alvo.dataset) sb.auth.signOut();
   });
 
-  sb.auth.onAuthStateChange((_evento, s) => {
+  // A sessão inicial é aplicada uma vez, logo abaixo; aqui só entram mudanças
+  // depois disso (login pelo link, saída, renovação do token).
+  sb.auth.onAuthStateChange((evento, s) => {
+    if (evento === 'INITIAL_SESSION') return;
     if ((s?.access_token || null) !== (sessao?.access_token || null)) aplicarSessao(s);
   });
 
