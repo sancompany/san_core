@@ -62,6 +62,9 @@ de faturamento limitados.
 - **Transferir ou revender passes entre contas — VETADO.** Cria mercado
   secundário com preço (§1). Decisão do dono, 27/11/2026.
 - **Expirar passes — FORA da v1.** Decisão do dono, 27/11/2026.
+- **Lançamento `bonus` no extrato — só cortesia ou compensação de falha nossa**, lançado pela
+  equipe com motivo e autor (o banco exige os dois). Nunca por indicação, nunca como prêmio
+  de sorteio sem autorização (Lei 5.768/71), nunca em troca de compra de terceiros.
 - **Comissão ou passe por indicação — VETADO.** É o gatilho de pirâmide da
   §1.
 - **A plataforma intermediar a venda dos produtos dos Membros — VETADO na
@@ -97,6 +100,18 @@ Ainda não medidos. Entram aqui quando o banco estiver no ar.
     `usage`). Toda política nova nesses schemas é decisão que afeta o Core;
   - o backup é o da Mostraí (`pg_dump` do banco inteiro, job `backup` do
     Northflank), e a restauração do banco restaura os três juntos.
+
+- **Bucket privado do acervo no Storage do projeto compartilhado (decisão do
+  dono, 02/12/2026).** É o único objeto do Core fora do schema `sancocore`
+  além do trigger do Auth. Regras:
+  - um bucket só, `sancocore-acervo`, privado, PDF/EPUB até 50 MB;
+  - políticas em `storage.objects` só com o prefixo `sancocore_` e presas a
+    `bucket_id = 'sancocore-acervo'`; leitura e upload só `editor`/`admin`,
+    remoção só `admin`; o Membro baixa por link de 5 minutos gerado pela
+    função `sancocore-conta` depois de o banco conferir o nível;
+  - nenhum bucket ou política existente (Mostraí, TICK) é alterado; o
+    `tests/db/test_06_v1.sql` prova isso no banco de teste e a impressão
+    digital de produção é conferida antes e depois de cada migration.
 
 - **Testes de banco locais em Postgres 16; o Supabase roda 17.** O CI usa
   `postgres:17`. A migration não usa nada que mude entre as duas versões.

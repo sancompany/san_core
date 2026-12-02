@@ -3,43 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — San & Co.</title>
+<title>Painel — San & Co.</title>
+<meta name="description" content="Painel da equipe do Core.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="../assets/logo/logo-sanco.png">
+<link rel="icon" href="/assets/logo/logo-sanco.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/variables.css">
-<link rel="stylesheet" href="../css/main.css">
-<link rel="stylesheet" href="../css/sections/admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/sections/community.css">
+<link rel="stylesheet" href="/css/sections/admin.css">
 </head>
-<body class="admin-body">
+<body>
 
-<div class="admin-login">
-  <div class="admin-login__brand">
-    <img src="../assets/logo/logo-sanco.png" alt="Brasão San & Co.">
-    <span>San <span class="amp">&amp;</span> Co.</span>
-    <small>Painel administrativo — Core</small>
+<div class="scroll-progress" data-scroll-progress></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand">
+      <img src="/assets/logo/logo-sanco.png" alt="Brasão San & Co.">
+      <span>San <span class="amp">&amp;</span> Co.</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+    <nav class="main-nav">
+      <a href="/"><span class="idx">01</span>Home</a>
+      <a href="/community"><span class="idx">02</span>Comunidade</a>
+      <a href="/vitrine"><span class="idx">03</span>Vitrine</a>
+      <a href="/empresas"><span class="idx">04</span>Empresas</a>
+      <a href="/contato"><span class="idx">05</span>Contato</a>
+    </nav>
   </div>
+</header>
 
-  <div class="admin-login__panel">
-    <form id="form-admin-login" novalidate>
-      <div class="form-field">
-        <label for="admin-email">E-mail</label>
-        <input type="email" id="admin-email" name="email" required autocomplete="username">
+<main>
+<section class="page-hero admin-hero">
+    <div class="container">
+      <p class="eyebrow">Equipe</p>
+      <h1>Painel do Core.</h1>
+      <p class="page-hero__body">Moderação da vitrine, acervo, fila humana e registros do agente. Cada área aparece conforme o seu papel.</p>
+    </div>
+  </section>
+
+  <div class="container cm-pagina">
+    <div id="aviso" class="cm-aviso" role="status" aria-live="polite" hidden></div>
+
+    <section class="cm-cartao cm-entrar" id="bloco-login" hidden aria-labelledby="login-titulo">
+      <h2 id="login-titulo" class="cm-cartao__titulo">Entrar na equipe</h2>
+      <p class="cm-legenda">Link de acesso por e-mail. Só contas com papel de equipe veem o painel.</p>
+      <form id="form-login" novalidate>
+        <div class="form-field">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" name="email" required autocomplete="email">
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar link de acesso</button>
+      </form>
+    </section>
+
+    <section class="cm-cartao cm-entrar" id="bloco-sem-acesso" hidden>
+      <h2 class="cm-cartao__titulo">Sem acesso</h2>
+      <p class="cm-legenda">Esta conta (<span id="sem-acesso-email"></span>) não tem papel de equipe no Core.</p>
+      <div class="cm-acoes"><button type="button" class="btn btn-ghost" data-sair>Sair</button></div>
+    </section>
+
+    <div id="bloco-painel" hidden>
+      <div class="adm-topo">
+        <p class="cm-legenda"><span id="adm-email"></span> · papéis: <strong id="adm-papeis"></strong></p>
+        <button type="button" class="btn btn-ghost" data-sair>Sair</button>
       </div>
-      <div class="form-field">
-        <label for="admin-senha">Senha</label>
-        <input type="password" id="admin-senha" name="senha" required autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn btn-primary">Entrar</button>
-    </form>
+      <nav class="adm-abas" role="tablist" aria-label="Áreas do painel">
+        <button type="button" role="tab" data-aba="vitrine" hidden>Vitrine</button>
+        <button type="button" role="tab" data-aba="acervo" hidden>Acervo</button>
+        <button type="button" role="tab" data-aba="fila" hidden>Fila humana</button>
+        <button type="button" role="tab" data-aba="logs" hidden>Registros do agente</button>
+      </nav>
+
+      <!-- Vitrine: moderação -->
+      <section class="adm-painel" id="aba-vitrine" role="tabpanel" hidden>
+        <div class="cm-bloco__head"><h2>Moderação da vitrine</h2>
+          <div class="form-field adm-filtro"><label for="vt-filtro">Mostrar</label>
+            <select id="vt-filtro"><option value="em_revisao">Em revisão</option><option value="publicado">Publicados</option><option value="reprovado">Reprovados</option><option value="removido">Removidos</option></select></div></div>
+        <ul id="vt-fila" class="cm-produtos"></ul>
+      </section>
+
+      <!-- Acervo -->
+      <section class="adm-painel" id="aba-acervo" role="tabpanel" hidden>
+        <div class="cm-bloco__head"><h2 id="ac-form-titulo">Novo conteúdo</h2></div>
+        <form id="form-conteudo" class="cm-form" novalidate>
+          <input type="hidden" id="ac-id">
+          <div class="form-field"><label for="ac-tipo">Tipo</label>
+            <select id="ac-tipo"><option value="ebook">E-book</option><option value="post">Ensinamento</option><option value="guia">Guia</option><option value="video">Vídeo</option></select></div>
+          <div class="form-field"><label for="ac-titulo">Nome do conteúdo</label><input type="text" id="ac-titulo" maxlength="200" required></div>
+          <div class="form-field"><label for="ac-resumo">Resumo (aparece para todos, mesmo com cadeado)</label><textarea id="ac-resumo" rows="2" maxlength="600"></textarea></div>
+          <div class="form-field"><label for="ac-corpo">Texto (só quem tem o nível lê)</label><textarea id="ac-corpo" rows="8"></textarea></div>
+          <div class="form-field"><label for="ac-nivel">Visível para</label>
+            <select id="ac-nivel"><option value="0">Gratuito (qualquer conta)</option><option value="1">Membro</option></select></div>
+          <div class="form-field"><label for="ac-status">Situação</label>
+            <select id="ac-status"><option value="rascunho">Rascunho</option><option value="publicado">Publicado</option><option value="arquivado">Arquivado</option></select></div>
+          <div class="form-field"><label for="ac-arquivo">Arquivo PDF ou EPUB (até 50 MB, bucket privado)</label>
+            <input type="file" id="ac-arquivo" accept="application/pdf,application/epub+zip,.pdf,.epub">
+            <p class="cm-legenda" id="ac-arquivo-atual"></p></div>
+          <div class="cm-acoes">
+            <button type="submit" class="btn btn-primary">Salvar conteúdo</button>
+            <button type="button" class="btn btn-ghost" id="ac-cancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+        <div class="cm-bloco__head adm-sep"><h2>Conteúdos</h2></div>
+        <div class="cm-tabela-wrap"><table class="cm-tabela">
+          <thead><tr><th scope="col">Conteúdo</th><th scope="col">Tipo</th><th scope="col">Nível</th><th scope="col">Situação</th><th scope="col">Arquivo</th><th scope="col"><span class="sr-only">Opções</span></th></tr></thead>
+          <tbody id="ac-lista"></tbody></table></div>
+      </section>
+
+      <!-- Fila humana -->
+      <section class="adm-painel" id="aba-fila" role="tabpanel" hidden>
+        <div class="cm-bloco__head"><h2>Fila humana</h2>
+          <div class="form-field adm-filtro"><label for="fl-filtro">Mostrar</label>
+            <select id="fl-filtro"><option value="abertos">Abertos e em atendimento</option><option value="resolvido">Resolvidos</option></select></div></div>
+        <ul id="fl-lista" class="adm-fila"></ul>
+      </section>
+
+      <!-- Registros do agente -->
+      <section class="adm-painel" id="aba-logs" role="tabpanel" hidden>
+        <div class="cm-bloco__head"><h2>Registros do agente</h2><p class="cm-legenda">Os 100 mais recentes.</p></div>
+        <div class="cm-tabela-wrap"><table class="cm-tabela">
+          <thead><tr><th scope="col">Quando</th><th scope="col">Evento</th><th scope="col">Alvo</th><th scope="col">Modelo</th><th scope="col">Detalhe</th></tr></thead>
+          <tbody id="lg-lista"></tbody></table></div>
+      </section>
+    </div>
   </div>
+</main>
 
-  <p class="admin-login__note">Acesso restrito. Autenticação via Supabase a ser conectada.</p>
-</div>
+<footer class="site-footer" data-rodape>
+  <noscript><div class="container"><p class="footer-legal"><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="/contato">Atendimento</a></p></div></noscript>
+</footer>
 
-
-<script src="../js/admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"
+        integrity="sha384-CLZeq1dk8+Uzrs7TVvBUdlFoV5F0DMqgRoeHa8g5wJcuPe5SkVfEvdxB0ZuzlnBQ" crossorigin="anonymous"></script>
+<script src="/js/config.js"></script>
+<script src="/js/sb.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/rodape.js"></script>
+<script src="/js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+# Exceções do gitleaks — uma linha por achado conferido, sempre com o motivo.
+#
+# Chave PUBLICÁVEL do Supabase (sb_publishable_…), feita para o navegador; quem
+# protege os dados é o RLS. É a mesma de js/config.js. Acusada pelo nome do campo
+# (supabaseKey) num commit da branch claude/beautiful-faraday-cjq1nt-etapa2
+# ("Etapa 2 alternativa — SUPERADA"), que o CI varre porque baixa todas as branches.
+# Conferido em 02/12/2026: o valor é idêntico à chave publicável do projeto.
+20ba059ed1b328759fc518df0ff02a9a8654a819:js/config.js:generic-api-key:12

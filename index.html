@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/sections/diagrama.css">
 <link rel="stylesheet" href="css/sections/estrutura.css">
 <link rel="stylesheet" href="css/sections/sobre.css">
+<link rel="stylesheet" href="css/sections/oferta.css">
 </head>
 <body>
 
@@ -29,8 +30,10 @@
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
     <nav class="main-nav">
       <a href="index.html" aria-current="page"><span class="idx">01</span>Home</a>
-      <a href="empresas.html"><span class="idx">02</span>Empresas</a>
-      <a href="contato.html"><span class="idx">03</span>Contato</a>
+      <a href="community.html"><span class="idx">02</span>Comunidade</a>
+      <a href="vitrine.html"><span class="idx">03</span>Vitrine</a>
+      <a href="empresas.html"><span class="idx">04</span>Empresas</a>
+      <a href="contato.html"><span class="idx">05</span>Contato</a>
     </nav>
   </div>
 </header>
@@ -77,6 +80,9 @@
       </div>
       <div class="diagrama__frame" data-diagrama-frame></div>
     </div>
+    <div class="projeto-card" data-projeto-card role="dialog" aria-modal="true" aria-label="Projeto do ecossistema">
+      <div class="projeto-card__panel"></div>
+    </div>
   </section>
 
   <section class="estrutura" id="estrutura">
@@ -113,6 +119,21 @@
     </div>
   </section>
 
+  <section class="oferta-comunidade" aria-labelledby="oferta-home-titulo">
+    <div class="container oferta-comunidade__inner">
+      <div>
+        <p class="eyebrow">Comunidade</p>
+        <h2 id="oferta-home-titulo">Os bastidores do ecossistema, abertos para quem é Membro.</h2>
+        <p class="oferta-comunidade__texto">E-books, guias e ensinamentos de quem está construindo negócios reais. Entre de graça; com o Título de Membro, o acervo inteiro se abre.</p>
+      </div>
+      <div class="oferta-comunidade__preco">
+        <p><strong>R$ 2,90</strong> por Título de Membro</p>
+        <p class="oferta-comunidade__nota">A partir de 2 Títulos de Membro · Pix ou cartão · sem taxas adicionais · desistência em até 7 dias</p>
+        <a href="community.html#titulos" class="btn btn-primary">Conhecer a comunidade</a>
+      </div>
+    </div>
+  </section>
+
   <section class="sobre" data-reveal>
     <div class="container">
       <div class="sobre__head">
@@ -128,25 +149,13 @@
 
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div>
-      <a href="index.html" class="brand">
-        <img src="assets/logo/logo-sanco.png" alt="Brasão San & Co.">
-        <span>San <span class="amp">&amp;</span> Co.</span>
-      </a>
-      <p class="footer-tag">Núcleo de engenharia e infraestrutura por trás de um ecossistema de negócios independentes.</p>
-    </div>
-    <nav class="footer-nav">
-      <a href="index.html">Home</a>
-      <a href="empresas.html">Empresas</a>
-      <a href="contato.html">Contato</a>
-    </nav>
-  </div>
-  <p class="footer-bottom">© 2026 San &amp; Co. Todos os direitos reservados.</p>
+<footer class="site-footer" data-rodape>
+  <noscript><div class="container"><p class="footer-legal"><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="/contato">Atendimento</a></p></div></noscript>
 </footer>
 
 <script src="js/diagrama.js"></script>
+<script src="js/config.js"></script>
+<script src="js/rodape.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

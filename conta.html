@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha conta — San & Co.</title>
+<meta name="description" content="Perfil, nível, extrato, pedidos e dados da sua conta na comunidade San & Co.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo/logo-sanco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/sections/community.css">
+</head>
+<body>
+
+<div class="scroll-progress" data-scroll-progress></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand">
+      <img src="/assets/logo/logo-sanco.png" alt="Brasão San & Co.">
+      <span>San <span class="amp">&amp;</span> Co.</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+    <nav class="main-nav">
+      <a href="/"><span class="idx">01</span>Home</a>
+      <a href="/community"><span class="idx">02</span>Comunidade</a>
+      <a href="/vitrine"><span class="idx">03</span>Vitrine</a>
+      <a href="/empresas"><span class="idx">04</span>Empresas</a>
+      <a href="/contato"><span class="idx">05</span>Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Minha conta</p>
+      <h1>Sua conta na comunidade.</h1>
+      <p class="page-hero__body">Perfil, nível, extrato de Títulos de Membro, pedidos e os seus dados — tudo num lugar só.</p>
+    </div>
+  </section>
+
+  <div class="container cm-pagina">
+    <div id="aviso" class="cm-aviso" role="status" aria-live="polite" hidden></div>
+
+      <section class="cm-cartao cm-entrar" id="bloco-login" hidden aria-labelledby="login-titulo">
+        <h2 id="login-titulo" class="cm-cartao__titulo">Entre na sua conta</h2>
+        <p class="cm-legenda">Mandamos um link de acesso para o seu e-mail — sem senha.</p>
+        <form id="form-login" novalidate>
+          <div class="form-field">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" name="email" required autocomplete="email">
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar link de acesso</button>
+        </form>
+      </section>
+
+    <div id="bloco-conta" hidden>
+      <div class="cm-faixa">
+        <section class="cm-cartao" aria-labelledby="perfil-titulo">
+          <h2 id="perfil-titulo" class="cm-cartao__titulo">Perfil</h2>
+          <p class="cm-email" id="conta-email"></p>
+          <form id="form-perfil" novalidate>
+            <div class="form-field">
+              <label for="perfil-nome">Nome de exibição</label>
+              <input type="text" id="perfil-nome" name="nome" maxlength="80" autocomplete="name">
+            </div>
+            <button type="submit" class="btn btn-secondary">Salvar nome</button>
+          </form>
+        </section>
+
+        <section class="cm-cartao cm-oferta" aria-labelledby="nivel-titulo">
+          <h2 id="nivel-titulo" class="cm-cartao__titulo">Nível</h2>
+          <p class="cm-nivel">Você é <strong id="conta-nivel">—</strong></p>
+          <p class="cm-saldo"><span id="conta-saldo">0</span> Títulos de Membro na conta</p>
+          <p class="cm-legenda" id="conta-explica"></p>
+          <div class="cm-acoes">
+            <a class="btn btn-primary" href="/community#titulos" id="conta-comprar">Comprar Títulos de Membro</a>
+            <a class="btn btn-ghost" href="/minha-loja" id="conta-loja" hidden>Minha loja na vitrine</a>
+            <button type="button" class="btn btn-ghost" data-sair>Sair</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="cm-bloco" aria-labelledby="pedidos-titulo">
+        <div class="cm-bloco__head"><h2 id="pedidos-titulo">Pedidos</h2>
+          <p class="cm-legenda">Você pode desistir de uma compra em até 7 dias depois da confirmação do pagamento (CDC, art. 49).</p></div>
+        <div class="cm-tabela-wrap">
+          <table class="cm-tabela">
+            <thead><tr><th scope="col">Data</th><th scope="col">Títulos de Membro</th><th scope="col">Valor</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Opções</span></th></tr></thead>
+            <tbody id="conta-pedidos"><tr><td colspan="5" class="cm-vazio">Nenhum pedido ainda.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cm-bloco" aria-labelledby="extrato-titulo">
+        <div class="cm-bloco__head"><h2 id="extrato-titulo">Extrato de Títulos de Membro</h2>
+          <p class="cm-legenda">Cada movimento fica registrado e não pode ser alterado.</p></div>
+        <div class="cm-tabela-wrap">
+          <table class="cm-tabela">
+            <thead><tr><th scope="col">Data</th><th scope="col">Movimento</th><th scope="col">Títulos de Membro</th></tr></thead>
+            <tbody id="conta-extrato"><tr><td colspan="3" class="cm-vazio">Sem movimentos.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cm-bloco" aria-labelledby="dados-titulo">
+        <div class="cm-bloco__head"><h2 id="dados-titulo">Seus dados</h2></div>
+        <p class="cm-legenda">Você pode baixar uma cópia de tudo o que guardamos sobre você ou excluir a sua conta (LGPD, art. 18). Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
+        <div class="cm-acoes">
+          <button type="button" class="btn btn-secondary" data-exportar="json">Baixar meus dados (JSON)</button>
+          <button type="button" class="btn btn-secondary" data-exportar="csv">Baixar extrato e pedidos (CSV)</button>
+        </div>
+
+        <details class="cm-excluir" id="excluir">
+          <summary>Excluir minha conta</summary>
+          <p class="cm-legenda">Excluir a conta apaga o seu nome e e-mail, encerra o acesso e apaga os seus produtos da vitrine. Os Títulos de Membro deixam de valer e não há reembolso fora do prazo de 7 dias. Pedidos e extrato ficam guardados sem identificação por 5 anos, como exige a lei fiscal.</p>
+          <form id="form-excluir" novalidate>
+            <div class="form-field">
+              <label for="excluir-confirma">Para confirmar, digite EXCLUIR</label>
+              <input type="text" id="excluir-confirma" name="confirmacao" autocomplete="off" spellcheck="false">
+            </div>
+            <button type="submit" class="btn btn-ghost cm-perigo">Excluir minha conta definitivamente</button>
+          </form>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" data-rodape>
+  <noscript><div class="container"><p class="footer-legal"><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="/contato">Atendimento</a></p></div></noscript>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"
+        integrity="sha384-CLZeq1dk8+Uzrs7TVvBUdlFoV5F0DMqgRoeHa8g5wJcuPe5SkVfEvdxB0ZuzlnBQ" crossorigin="anonymous"></script>
+<script src="/js/config.js"></script>
+<script src="/js/sb.js"></script>
+<script src="/js/conta.js"></script>
+<script src="/js/rodape.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -42,20 +42,20 @@ const PROJETOS = [
     url: 'https://humano.sancocore.com.br',
   },
   {
-    id: 'trimundi',
-    nome: 'Trimundi',
-    area: 'Produtora de eventos',
-    descricao: 'Produção e organização de eventos.',
-    status: 'em breve',
-    url: 'https://trimundi.sancocore.com.br',
+    id: 'treemundo',
+    nome: 'Treemundo',
+    area: 'Eventos e festivais',
+    descricao: 'Produção e organização de eventos e festivais — ainda em fase de ideia.',
+    status: 'ideia',
+    url: null,
   },
   {
     id: 'anakor',
     nome: 'Anakor',
-    area: 'E-commerce local',
-    descricao: 'Loja online voltada ao comércio local — ainda em fase de ideia.',
+    area: 'Marketplace',
+    descricao: 'Marketplace voltado ao comércio local — ainda em fase de ideia.',
     status: 'ideia',
-    url: 'https://anakor.sancocore.com.br',
+    url: null,
   },
 ];
 
@@ -171,7 +171,8 @@ function openProjetoCard(p) {
     <h3>${p.nome}</h3>
     <p class="projeto-card__area">${p.area}</p>
     <p class="projeto-card__desc">${p.descricao}</p>
-    <a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">Abrir site</a>
+    ${p.url ? `<a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">Abrir site</a>`
+            : '<p class="projeto-card__area">Ainda sem site: o projeto está em fase de ideia.</p>'}
   `;
   card.classList.add('is-open');
   cardPanel.querySelector('.projeto-card__close').addEventListener('click', closeProjetoCard);

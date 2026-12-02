@@ -59,3 +59,5 @@
   transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .btn-whatsapp:hover { background: #2C82D6; transform: translateY(-1px); }
+.contato-nota { color: var(--text-tertiary); font-size: 0.85rem; margin: -0.5rem 0 1.25rem; }
+.contato-nota a { color: var(--gold); text-decoration: underline; }

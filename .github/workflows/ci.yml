@@ -1,6 +1,3 @@
-# COLAR EM: .github/workflows/ci.yml
-# Arquivo em .github/workflows/ é escrito à mão pelo dono do repositório (skill leis, 1b).
-# Antes de colar, conferir a versão atual do gitleaks e do actions/checkout.
 
 name: CI
 

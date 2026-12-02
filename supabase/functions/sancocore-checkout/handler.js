@@ -7,6 +7,10 @@
  *   POST /arrependimento  o membro desiste em 7 dias      (JWT do Supabase Auth)
  *   POST /conciliar       rotina diária                   (X-Conciliacao-Secret)
  *
+ * Depois de creditar ou estornar, manda o e-mail ao comprador pelo Resend
+ * (emails.js). E-mail nunca derruba pagamento: sem chave ou com erro, só loga,
+ * e a conciliação reenvia o que ficou para trás.
+ *
  * Toda regra de dinheiro mora no banco (funções `sancocore.*`, uma transação
  * por chamada). Este arquivo autentica, traduz HTTP e chama essas funções —
  * e falha fechado: sem a chave configurada, nada responde além de 503.
@@ -14,6 +18,8 @@
  * Escrito só com APIs da Web (fetch, Request, Response, crypto.subtle) para
  * rodar igual no Deno do Supabase e no Node dos testes.
  */
+
+import { montarEmail } from './emails.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const JANELA_WEBHOOK_S = 300;
@@ -95,6 +101,52 @@ export function criarHandler({ env, fetch: buscar = fetch, agora = () => Date.no
       return { status: r.status, dados };
     }
 
+    /** Envia o e-mail do pedido, se houver o que mandar. Nunca lança. */
+    async function enviarEmail(pedidoId, tipo) {
+      try {
+        if (!E.SANCOCORE_RESEND_API_KEY) {
+          console.log(JSON.stringify({ email: 'desligado', tipo, pedidoId }));
+          return 'desligado';
+        }
+        const dados = await rpc('email_do_pedido', { p_pedido: pedidoId, p_tipo: tipo });
+        if (!dados) return 'nada_a_enviar';
+        const { subject, text, html } = montarEmail(dados, {
+          siteUrl: E.SANCOCORE_SITE_URL, fornecedor: E.SANCOCORE_FORNECEDOR, termosUrl: E.SANCOCORE_TERMOS_URL,
+        });
+        const r = await buscar('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${E.SANCOCORE_RESEND_API_KEY}`,
+            'content-type': 'application/json',
+            // Se a marca de "enviado" falhar e o envio for repetido, o Resend não manda de novo.
+            'idempotency-key': `sancocore-${tipo}-${pedidoId}`,
+          },
+          body: JSON.stringify({
+            from: E.SANCOCORE_EMAIL_FROM || 'San & Co. Core <nao-responda@sancocore.com.br>',
+            to: [dados.para],
+            ...(E.SANCOCORE_EMAIL_REPLY_TO ? { reply_to: E.SANCOCORE_EMAIL_REPLY_TO } : {}),
+            subject, text, html,
+          }),
+        });
+        if (!r.ok) {
+          console.error(JSON.stringify({ email: 'falhou', tipo, pedidoId, http: r.status, erro: (await r.text()).slice(0, 300) }));
+          return 'falhou';
+        }
+        await rpc('marcar_email_enviado', { p_pedido: pedidoId, p_tipo: tipo });
+        return 'enviado';
+      } catch (erro) {
+        console.error(JSON.stringify({ email: 'falhou', tipo, pedidoId, erro: String(erro?.message || erro) }));
+        return 'falhou';
+      }
+    }
+
+    /** Depois de aplicar um aviso, o e-mail que ele pede (se pedir). */
+    async function emailDoResultado(resultado, evento) {
+      if (resultado === 'creditado') return enviarEmail(evento.pedidoId, 'confirmacao');
+      if (resultado === 'debitado' && evento.status === 'estornado') return enviarEmail(evento.pedidoId, 'estorno');
+      return null;
+    }
+
     // ---- CORS só para a rota que o navegador chama --------------------------
     const origens = (E.SANCOCORE_SITE_ORIGINS || 'https://sancocore.com.br').split(',').map((s) => s.trim());
     const origem = req.headers.get('origin');
@@ -146,7 +198,8 @@ export function criarHandler({ env, fetch: buscar = fetch, agora = () => Date.no
         const resultado = await rpc('aplicar_status_checkout', {
           p_evento: evento, p_evento_id: eventoId, p_origem: 'webhook',
         });
-        console.log(JSON.stringify({ rota: 'webhook', pedidoId: evento?.pedidoId, status: evento?.status, resultado }));
+        const email = await emailDoResultado(resultado, evento);
+        console.log(JSON.stringify({ rota: 'webhook', pedidoId: evento?.pedidoId, status: evento?.status, resultado, email }));
         return json({ recebido: true, resultado });
       }
 
@@ -197,6 +250,7 @@ export function criarHandler({ env, fetch: buscar = fetch, agora = () => Date.no
           if (r.status === 200 && r.dados) {
             const res = await rpc('aplicar_status_checkout', { p_evento: r.dados, p_evento_id: null, p_origem: 'conciliacao' });
             resumo.aplicados[res] = (resumo.aplicados[res] || 0) + 1;
+            await emailDoResultado(res, { ...r.dados, pedidoId: id });
           } else if (r.status === 404) {
             // Ninguém chegou a gerar cobrança; depois de 2 dias, o pedido é encerrado.
             if (await rpc('encerrar_pedido_abandonado', { p_pedido: id })) resumo.abandonados++;
@@ -207,6 +261,14 @@ export function criarHandler({ env, fetch: buscar = fetch, agora = () => Date.no
         for (const a of await rpc('arrependimentos_para_reprocessar', {})) {
           resumo.arrependimentos++;
           await pedirEstorno(a.id, a.pedido_id);
+        }
+        // E-mails que não saíram (chave ausente, domínio não verificado, Resend fora do ar).
+        resumo.emails = {};
+        if (E.SANCOCORE_RESEND_API_KEY) {
+          for (const { pedido_id: id, tipo } of await rpc('emails_pendentes', {})) {
+            const res = await enviarEmail(id, tipo);
+            resumo.emails[res] = (resumo.emails[res] || 0) + 1;
+          }
         }
         console.log(JSON.stringify({ rota: 'conciliar', ...resumo }));
         return json(resumo);
@@ -229,11 +291,12 @@ export function criarHandler({ env, fetch: buscar = fetch, agora = () => Date.no
         r = { status: 0, dados: { erro: String(erro?.message || erro) } };
       }
       if (r.status === 200 && r.dados?.status === 'estornado') {
-        await rpc('aplicar_status_checkout', {
+        const res = await rpc('aplicar_status_checkout', {
           p_evento: { tipo: 'pedido', pedidoId, chargeId: r.dados.chargeId, status: 'estornado' },
           p_evento_id: null, p_origem: 'arrependimento',
         });
-        return { status: 'concluido', mensagem: 'Pronto: o valor foi devolvido e os Títulos desta compra foram retirados da sua conta.' };
+        await emailDoResultado(res, { pedidoId, status: 'estornado' });
+        return { status: 'concluido', mensagem: 'Pronto: o valor foi devolvido e os Títulos de Membro desta compra foram retirados da sua conta.' };
       }
       if (r.status === 200 && r.dados?.status === 'estorno_solicitado') {
         await rpc('concluir_arrependimento', { p_id: arrependimentoId, p_status: 'aguardando_pagador', p_resposta: r.dados });

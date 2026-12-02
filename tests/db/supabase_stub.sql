@@ -33,3 +33,21 @@ alter default privileges in schema public grant execute on functions to anon, au
 create table public.mostrai_existente (id integer primary key);
 grant select on public.mostrai_existente to anon, authenticated;
 create function public.mostrai_funcao() returns integer language sql as $$ select 1 $$;
+
+-- Storage do Supabase, no mínimo que a migration do acervo usa: buckets, objetos
+-- com RLS e um bucket público da Mostraí ("criativos") com um arquivo, para o teste
+-- provar que as políticas do Core só alcançam o bucket do Core.
+create schema storage;
+grant usage on schema storage to anon, authenticated, service_role;
+create table storage.buckets (
+  id text primary key, name text not null, public boolean default false,
+  file_size_limit bigint, allowed_mime_types text[]
+);
+create table storage.objects (
+  id uuid primary key default gen_random_uuid(),
+  bucket_id text references storage.buckets (id), name text not null, owner uuid
+);
+alter table storage.objects enable row level security;
+grant all on storage.buckets, storage.objects to anon, authenticated, service_role;
+insert into storage.buckets (id, name, public) values ('criativos', 'criativos', true);
+insert into storage.objects (bucket_id, name) values ('criativos', 'mostrai/anuncio.png');

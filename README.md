@@ -16,7 +16,7 @@ Títulos de Membro (no banco, `passes`). O escopo está em `docs/specs/2026-11-2
 
 ```bash
 tests/db/run.sh                              # banco: migrations, regras e RLS
-node --test tests/functions/*.test.mjs       # Edge Function do Checkout (sem rede)
+node --test tests/functions/*.test.mjs       # Edge Functions (sem rede)
 ```
 
 Esse comando sobe um Postgres descartável, aplica `tests/db/supabase_stub.sql`

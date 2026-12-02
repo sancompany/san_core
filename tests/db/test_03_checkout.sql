@@ -39,17 +39,17 @@ insert into auth.users (id, email, raw_user_meta_data) values
   (:D, 'd@teste', '{}');
 
 -- 1. criar_pedido: só logado, entre o mínimo e o máximo, preço congelado e UUID.
-select teste.espera_erro($$select sancocore.criar_pedido(2)$$, 'login');
+select teste.espera_erro($$select sancocore.criar_pedido(2, '1.0')$$, 'login');
 begin;
 select teste.como(:C);
 set local role authenticated;
-select teste.espera_erro($$select sancocore.criar_pedido(1)$$, 'entre 2 e 500');
-select teste.espera_erro($$select sancocore.criar_pedido(501)$$, 'entre 2 e 500');
-select teste.espera_erro($$select sancocore.criar_pedido(null)$$, 'entre 2 e 500');
+select teste.espera_erro($$select sancocore.criar_pedido(1, '1.0')$$, 'entre 2 e 500');
+select teste.espera_erro($$select sancocore.criar_pedido(501, '1.0')$$, 'entre 2 e 500');
+select teste.espera_erro($$select sancocore.criar_pedido(null, '1.0')$$, 'entre 2 e 500');
 do $$
 declare r jsonb;
 begin
-  r := sancocore.criar_pedido(3);
+  r := sancocore.criar_pedido(3, '1.0');
   assert (r ->> 'valor')::numeric = 8.70, 'valor = 3 × 2,90';
   assert (r ->> 'pedidoId') ~ '^[0-9a-f-]{36}$', 'id é UUID';
   assert (select status from sancocore.pedidos where id = (r ->> 'pedidoId')::uuid) = 'pendente', 'nasce pendente';
@@ -60,8 +60,8 @@ select teste.espera_erro($$select sancocore.aplicar_status_checkout('{}'::jsonb)
 select teste.espera_erro($$select sancocore.pedido_para_checkout(gen_random_uuid())$$, 'permission');
 select teste.espera_erro($$select sancocore.registrar_arrependimento(auth.uid(), gen_random_uuid())$$, 'permission');
 -- Freio: no máximo 5 pedidos em aberto por hora.
-select sancocore.criar_pedido(2) from generate_series(1, 4);
-select teste.espera_erro($$select sancocore.criar_pedido(2)$$, 'demais em aberto');
+select sancocore.criar_pedido(2, '1.0') from generate_series(1, 4);
+select teste.espera_erro($$select sancocore.criar_pedido(2, '1.0')$$, 'demais em aberto');
 rollback;
 
 -- Pedido fixo de C para o resto do arquivo: 4 Títulos, R$ 11,60.
