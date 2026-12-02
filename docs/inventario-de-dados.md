@@ -1,8 +1,8 @@
 # Inventário de dados pessoais
 
 Este é o registro de operações exigido pela LGPD (art. 37). Atualizar na
-mesma tarefa que cria ou muda um dado. Estado: o schema existe só em
-migration; ainda não está em produção.
+mesma tarefa que cria ou muda um dado. Estado: em produção no schema `sancocore`
+(fechamento da v1 em 02/12/2026).
 
 | Dado | De quem | Para quê | Onde fica | Quem mais recebe | Retenção | Como sai | Base legal |
 |---|---|---|---|---|---|---|---|
@@ -17,6 +17,10 @@ migration; ainda não está em produção.
 | Eventos do Checkout (payload do webhook) | Comprador | Idempotência e auditoria de pagamento | `webhook_eventos` | — | 5 anos (fiscal) | Mesmo que pedidos | Obrigação legal |
 | E-mail transacional (confirmação e estorno) | Comprador | Confirmação da compra (Decreto 7.962) e aviso de estorno | Enviado pelo Resend; o Core guarda só a data de envio (`pedidos.email_*_em`) | Resend | Conforme o Resend | — | Execução de contrato |
 | Pedidos do titular (exportação, exclusão) | Conta | Registro de requerimentos (LGPD art. 18) | `solicitacoes_titular` | — | 5 anos | Fica, ligado ao id anonimizado | Obrigação legal |
+| Mensagens de contato (nome, e-mail, assunto, mensagem) | Qualquer pessoa | Responder o contato | `mensagens_contato` (+ item em `escalonamentos`) | — | Até o atendimento; apagadas na exclusão da conta (logada ou mesmo e-mail) | Apagadas na exclusão | Procedimentos preliminares / execução de contrato |
+| Versão dos Termos aceita | Comprador | Prova do aceite | `pedidos.termos_versao` | — | 5 anos, como o pedido | Mesmo que pedidos | Execução de contrato |
+| Convites de equipe (e-mail, papel) | Equipe | Conceder papel no primeiro login | `convites_equipe` | — | Até ser usado ou removido; apagado na exclusão da conta | Apagado | Legítimo interesse |
+| Arquivos do acervo (PDF/EPUB) | Equipe | Conteúdo para Membros | Storage, bucket privado `sancocore-acervo` | — | Enquanto o conteúdo existir | Remoção pelo admin | — (não é dado pessoal) |
 | CPF, telefone, endereço | Comprador | Cobrança | **Só no San Checkout / Asaas**; este projeto não guarda | Asaas | Conforme o Checkout | — | Execução de contrato |
 
 ## Subprocessadores
@@ -26,6 +30,7 @@ migration; ainda não está em produção.
 | Supabase (AWS) | Banco, Auth, Storage, funções | São Paulo (`sa-east-1`) | Não |
 | Cloudflare | Hospedagem do site, DNS, Access | Global | Sim: logs de acesso |
 | San Checkout / Asaas | Pagamento | Brasil | Não |
-| Resend | E-mail transacional | EUA | **Sim**: e-mail, nome e resumo da compra. Precisa constar na Política |
+| Resend | E-mail transacional | EUA | **Sim**: e-mail, nome e resumo da compra. Consta na Política v1.0 |
 | jsDelivr (CDN do supabase-js) | Biblioteca do site | Global | Sim: o navegador do visitante baixa o arquivo (IP e user-agent) |
-| Anthropic (API da Claude) | Rotinas do Cláudio (Etapa 4) | EUA | **Sim**, quando o agente processa a mensagem ou a conta do membro. Precisa constar na Política |
+| Google Fonts | Fontes do site | Global | Sim: o navegador do visitante baixa as fontes (IP e user-agent) |
+| Anthropic (API da Claude) | Rotinas do Cláudio (Etapa 4) | EUA | **Sim**, quando o agente processa a mensagem ou a conta do membro. Consta na Política v1.0 |

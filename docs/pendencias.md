@@ -34,18 +34,22 @@ membro, usam `auth.uid()`), `webhook_eventos` sem política (só `service_role`)
 - [x] Oferta na home e "Comunidade" no menu
 - [x] Edge Function `sancocore-conta` (excluir conta; link do arquivo do acervo) publicada
 - [ ] Auth do Supabase configurado para o site ("Só o dono faz", 3)
-- [ ] Bucket do acervo (decisão do dono, "Só o dono faz", 5) — sem ele, o acervo mostra só texto
+- [x] Bucket privado `sancocore-acervo` (aprovado em 02/12/2026) e upload pelo `/admin/`
+- [x] Fechamento da v1 (02/12/2026): `/conta`, `/vitrine`, `/minha-loja`, `/admin/` real, `/termos`,
+      `/privacidade`, 404, contato gravando no banco, rodapé legal, aceite dos Termos na compra
 - [ ] Conteúdo do acervo publicado (texto ou arquivos)
-- [ ] **Termos de Uso e Política de Privacidade publicados antes do merge do PR da Etapa 3**: o
-      merge publica a oferta e o cadastro em `sancocore.com.br` (skill `leis`: nada é divulgado
-      nem aberto a terceiros antes dos documentos). Até lá, testar pelo preview da branch.
+- [x] Termos de Uso e Política de Privacidade v1.0 escritos e no PR (publicam junto com o merge)
+- [ ] **Revisão jurídica dos Termos e da Política** antes da divulgação (`CONSTRAINTS.md` §1)
+- [ ] **Endereço físico do fornecedor** em `js/config.js` → `fornecedor.endereco` (Decreto 7.962)
+- [ ] Teste de ponta a ponta com Pix de R$ 5,80 no preview, antes do merge
 
 ## Achados da auditoria de 27/11/2026
 
 - `www.sancocore.com.br` responde **522**: a origem do `www` não está configurada no Cloudflare.
-- `/admin/` está público, sem Cloudflare Access. É obrigatório antes de o login virar real.
-- `js/contato.js` descarta a mensagem e mostra "enviado".
-- Endereço inexistente responde 200 com a home: falta uma página 404.
+- `/admin/` está público, sem Cloudflare Access (o login real e os papéis já protegem os dados; o
+  Access é a segunda camada, "Só o dono faz", 7).
+- ~~`js/contato.js` descarta a mensagem~~ — resolvido: grava em `mensagens_contato`.
+- ~~Endereço inexistente responde a home~~ — resolvido: `404.html`.
 - No celular, o diagrama da home empilha todos os projetos sob o núcleo e impede o clique.
 - O log de IP de login por 6 meses (Marco Civil) não está garantido (`docs/inventario-de-dados.md`).
 
@@ -69,19 +73,18 @@ membro, usam `auth.uid()`), `webhook_eventos` sem política (só `service_role`)
    | `SANCOCORE_EMAIL_FROM` | `San & Co. Core <nao-responda@sancocore.com.br>` |
    | `SANCOCORE_EMAIL_REPLY_TO` | o e-mail de atendimento (opcional) |
    | `SANCOCORE_FORNECEDOR` | razão social, CNPJ **e endereço** (Decreto 7.962, art. 2º); sem ele, sai razão social e CNPJ |
-   | `SANCOCORE_TERMOS_URL` | o endereço dos Termos, quando publicados |
+   | `SANCOCORE_TERMOS_URL` | `https://sancocore.com.br/termos` |
 
    E no GitHub (Settings → Secrets and variables → Actions): `SANCOCORE_CONCILIACAO_SECRET`, mesmo
    valor.
 3. **Auth do Supabase** (projeto MostrAi → Authentication → URL Configuration): Site URL
-   `https://sancocore.com.br`; Redirect URLs `https://sancocore.com.br/community` e
-   `https://ccr-82e0cbd7-rm2g7s.san-core.pages.dev/community`. Em Authentication → SMTP, ligar o
+   `https://sancocore.com.br`; Redirect URLs, para `https://sancocore.com.br` e para
+   `https://ccr-82e0cbd7-rm2g7s.san-core.pages.dev`: `/community`, `/conta`, `/minha-loja` e
+   `/admin/` (8 endereços). Em Authentication → SMTP, ligar o
    SMTP do Resend (o padrão do Supabase manda poucos e-mails por hora).
 4. **Resend**: criar a conta, verificar o domínio `sancocore.com.br` (registros DNS no Cloudflare)
    e gerar a chave.
-5. **Bucket do acervo**: criar o bucket privado `sancocore-acervo` é um objeto fora do schema
-   `sancocore` (Storage do projeto compartilhado) — exceção ao `CONSTRAINTS.md` §4 que só o dono
-   aprova.
+5. **Primeiro admin**: rodar o comando do `RUNBOOK.md` ("Equipe e painel") com o e-mail da conta.
 6. **Termos com a cláusula do Título** (`CONSTRAINTS.md` §1) e revisão jurídica antes da divulgação.
 7. **Cloudflare**: origem do `www` e `/admin/*` atrás do Access.
 8. **Etapa 4**: chave da API da Claude.

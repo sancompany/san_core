@@ -97,26 +97,57 @@ com erro do Resend, o webhook segue 200 e a conciliação reenvia por 7 dias.
   oferta.
 - **Membro** lê tudo. Conteúdo com arquivo tem "Baixar arquivo", que pede à `sancocore-conta` um
   link de 5 minutos. Quem decide se pode é o RLS, consultado com o token do próprio membro.
-- **Comprar**: o membro escolhe de 2 a 500 Títulos (total ao vivo, sem taxas adicionais),
-  `criar_pedido` cria o pedido e a página leva ao Checkout com `returnUrl` de volta para
+- **Comprar**: o membro escolhe de 2 a 500 Títulos de Membro (total ao vivo, sem taxas adicionais)
+  e **marca o aceite dos Termos de Uso e da Política de Privacidade** (sem ele, nada é criado);
+  `criar_pedido(p_passes, p_termos_versao)` recusa versão diferente da vigente, grava a versão no
+  pedido e cria o pedido e a página leva ao Checkout com `returnUrl` de volta para
   `/community?pedido=…`. Na volta, a página **consulta o banco** (até 1 minuto) e só diz
   "confirmado" quando o pedido está pago. A volta nunca é prova de pagamento.
-- **Minha conta**: pedidos com situação e "Desistir da compra" (só pago e dentro de 7 dias, sem
-  desistência já pedida), extrato de Títulos, "Baixar meus dados" e "Excluir minha conta".
+- A gestão da conta saiu daqui para `/conta`.
+
+## Página `/conta`
+
+Nome de exibição (editável), nível e saldo, pedidos com situação e "Desistir da compra" (só pago e
+dentro de 7 dias da confirmação, sem desistência já pedida), extrato imutável, "Baixar meus dados"
+(JSON com tudo; CSV com pedidos e extrato) e "Excluir minha conta" (digitar EXCLUIR e confirmar).
+
+## Vitrine (`/vitrine`, `/minha-loja`, moderação no `/admin/`)
+
+- Só catálogo: cada anúncio leva ao site ou WhatsApp do vendedor (`https://` obrigatório). Não há
+  pagamento na plataforma.
+- Membro cadastra em `/minha-loja`; todo anúncio novo ou editado entra **em revisão**. A moderação
+  aprova, reprova com motivo ou remove com motivo; o Membro vê o motivo e pode editar (volta à
+  revisão).
+- A vitrine pública mostra só `publicado` de quem **ainda é Membro**: quem volta a Gratuito some sem
+  nada ser apagado e reaparece ao voltar. A `/vitrine` sempre consulta como visitante.
+
+## Painel da equipe (`/admin/`)
+
+Login por link mágico; as abas aparecem conforme `user_roles`: Vitrine (moderator, admin), Acervo
+(editor, admin: conteúdo, nível, situação e PDF/EPUB no bucket privado), Fila humana (cada papel vê
+a própria fila; admin vê todas; o contato vem com a mensagem) e Registros do agente (admin). O
+Cloudflare Access na frente é a segunda camada.
+
+## Contato (`/contato`)
+
+`enviar_contato` grava a mensagem e abre um item na fila `support`; 3 mensagens por e-mail por hora
+e 100 no total por hora.
 - Texto vindo do banco entra na página só como texto, nunca como HTML.
 
 ## Direitos do titular (LGPD art. 18)
 
 - **Exportar**: o navegador monta um JSON com tudo o que o RLS deixa o membro ler (conta, perfil,
-  pedidos, extrato, desistências, pedidos do titular, produtos) e registra a exportação em
+  pedidos, extrato, desistências, pedidos do titular, mensagens de contato, produtos), ou um CSV
+  com pedidos e extrato, e registra a exportação em
   `solicitacoes_titular`.
 - **Excluir**: o membro digita EXCLUIR. A `sancocore-conta` primeiro anonimiza no banco
-  (`anonimizar_conta`: apaga o nome, os produtos da vitrine e os papéis; registra a exclusão),
+  (`anonimizar_conta`: apaga o nome, os produtos da vitrine, os papéis, os convites e as mensagens
+  de contato da conta ou do mesmo e-mail; registra a exclusão),
   depois troca o e-mail do Auth por `excluido+{id}@sancocore.invalid` e bloqueia o login. Pedidos,
   extrato e eventos de pagamento ficam 5 anos, ligados só ao id. Conta excluída não compra mais.
 
 ## Ainda não existe
 
 - Nota fiscal por venda (antes de abrir a venda).
-- Bucket do acervo (decisão do dono); sem ele, o acervo mostra só texto.
-- Termos de Uso e Política de Privacidade.
+- Revisão jurídica dos Termos e da Política (o texto v1.0 está no ar no preview).
+- Loja pública por Membro (`/loja/:slug`), gestão de papéis pela tela (v1.1).
