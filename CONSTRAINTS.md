@@ -62,6 +62,9 @@ de faturamento limitados.
 - **Transferir ou revender passes entre contas — VETADO.** Cria mercado
   secundário com preço (§1). Decisão do dono, 27/11/2026.
 - **Expirar passes — FORA da v1.** Decisão do dono, 27/11/2026.
+- **Lançamento `bonus` no extrato — só cortesia ou compensação de falha nossa**, lançado pela
+  equipe com motivo e autor (o banco exige os dois). Nunca por indicação, nunca como prêmio
+  de sorteio sem autorização (Lei 5.768/71), nunca em troca de compra de terceiros.
 - **Comissão ou passe por indicação — VETADO.** É o gatilho de pirâmide da
   §1.
 - **A plataforma intermediar a venda dos produtos dos Membros — VETADO na

@@ -19,7 +19,7 @@
   const $ = (id) => document.getElementById(id);
   const brl = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const data = (iso) => (iso ? new Date(iso).toLocaleDateString('pt-BR') : '—');
-  const titulos = (n) => `${n} ${Math.abs(n) === 1 ? 'Título' : 'Títulos'}`;
+  const titulos = (n) => `${n} ${Math.abs(n) === 1 ? 'Título de Membro' : 'Títulos de Membro'}`;
   const SITUACAO = { pendente: 'Aguardando pagamento', pago: 'Pago', cancelado: 'Cancelado', estornado: 'Estornado', contestado: 'Contestado' };
   const MOVIMENTO = { compra: 'Compra', estorno: 'Estorno', ajuste: 'Ajuste', bonus: 'Bônus' };
   const SETE_DIAS = 7 * 24 * 60 * 60 * 1000;
@@ -167,7 +167,7 @@
     if (!sessao) { $('cm-email').focus(); return; }
     const q = Math.floor(Number($('cm-qtd').value));
     if (!(q >= preco.minimo_por_pedido && q <= preco.maximo_por_pedido)) {
-      mostrarAviso(`Escolha entre ${preco.minimo_por_pedido} e ${preco.maximo_por_pedido} Títulos.`, 'erro');
+      mostrarAviso(`Escolha entre ${preco.minimo_por_pedido} e ${preco.maximo_por_pedido} Títulos de Membro.`, 'erro');
       return;
     }
     const botao = $('cm-comprar');
@@ -228,7 +228,7 @@
   }
 
   async function desistir(pedidoId, botao) {
-    if (!window.confirm('Desistir desta compra? O valor é devolvido integralmente e os Títulos dela saem da sua conta.')) return;
+    if (!window.confirm('Desistir desta compra? O valor é devolvido integralmente e os Títulos de Membro dela saem da sua conta.')) return;
     botao.disabled = true;
     const { status, dados } = await chamarFuncao('sancocore-checkout/arrependimento', { pedidoId });
     mostrarAviso(dados.mensagem || dados.erro || 'Não foi possível registrar agora.', status < 300 ? 'ok' : 'erro');

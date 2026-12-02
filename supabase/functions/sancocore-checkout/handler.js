@@ -296,7 +296,7 @@ export function criarHandler({ env, fetch: buscar = fetch, agora = () => Date.no
           p_evento_id: null, p_origem: 'arrependimento',
         });
         await emailDoResultado(res, { pedidoId, status: 'estornado' });
-        return { status: 'concluido', mensagem: 'Pronto: o valor foi devolvido e os Títulos desta compra foram retirados da sua conta.' };
+        return { status: 'concluido', mensagem: 'Pronto: o valor foi devolvido e os Títulos de Membro desta compra foram retirados da sua conta.' };
       }
       if (r.status === 200 && r.dados?.status === 'estorno_solicitado') {
         await rpc('concluir_arrependimento', { p_id: arrependimentoId, p_status: 'aguardando_pagador', p_resposta: r.dados });
