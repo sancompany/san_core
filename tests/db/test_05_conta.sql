@@ -53,7 +53,7 @@ select set_config('request.jwt.claims', '{"sub":"ffffffff-0000-0000-0000-0000000
 set local role authenticated;
 do $$ begin
   begin
-    perform sancocore.criar_pedido(2);
+    perform sancocore.criar_pedido(2, '1.0');
     raise exception 'conta excluída não deveria comprar';
   exception when sqlstate '28000' then null;
   end;
