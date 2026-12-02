@@ -24,8 +24,8 @@ Fechadas:
 Falta para fechar a atual: ver "Etapa 3" em `docs/pendencias.md`.
 
 ## Mapa de caminhos
-- Páginas: `index.html`, `community.html`, `empresas.html`, `contato.html`, `admin/index.html` · deploy: Cloudflare Pages; `_redirects` protege os docs
-- Estilos: `css/variables.css` (tokens), `css/main.css`, `css/sections/` · scripts: `js/` (config pública em `js/config.js`)
+- Páginas: `index.html`, `community.html`, `conta.html`, `vitrine.html`, `minha-loja.html`, `termos.html`, `privacidade.html`, `404.html`, `empresas.html`, `contato.html`, `admin/index.html` (mapa: `docs/mapa-telas.md`) · deploy: Cloudflare Pages; `_redirects` protege os docs
+- Estilos: `css/variables.css` (tokens), `css/main.css`, `css/sections/` · scripts: `js/` (config pública e fornecedor em `js/config.js`; base comum `js/sb.js`; rodapé `js/rodape.js`)
 - Banco: `supabase/migrations/` · testes: `tests/db/` (`tests/db/run.sh`)
 - Edge Functions: `supabase/functions/sancocore-checkout/` (Checkout e e-mail) e `sancocore-conta/` (LGPD, acervo) · testes: `tests/functions/`
 - CI e conciliação diária: `.github/workflows/`
@@ -34,4 +34,5 @@ Falta para fechar a atual: ver "Etapa 3" em `docs/pendencias.md`.
 Uma violação segue o ciclo da skill `leis`: corrige ou vira exceção registrada no `CONSTRAINTS.md`.
 
 ## Pendências que bloqueiam a esteira
-- Termos de Uso e Política publicados antes do merge da Etapa 3 (o merge abre a venda)
+- Termos de Uso e Política v1.0 escritos no PR #4; antes do merge (que abre a venda): revisão jurídica,
+  endereço do fornecedor em `js/config.js` e teste com Pix de R$ 5,80 no preview
