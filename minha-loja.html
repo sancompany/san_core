@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha loja — San & Co.</title>
+<meta name="description" content="Anúncios do Membro na vitrine da comunidade San & Co.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo/logo-sanco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/sections/community.css">
+</head>
+<body>
+
+<div class="scroll-progress" data-scroll-progress></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand">
+      <img src="/assets/logo/logo-sanco.png" alt="Brasão San & Co.">
+      <span>San <span class="amp">&amp;</span> Co.</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+    <nav class="main-nav">
+      <a href="/"><span class="idx">01</span>Home</a>
+      <a href="/community"><span class="idx">02</span>Comunidade</a>
+      <a href="/vitrine"><span class="idx">03</span>Vitrine</a>
+      <a href="/empresas"><span class="idx">04</span>Empresas</a>
+      <a href="/contato"><span class="idx">05</span>Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Minha loja</p>
+      <h1>Seus anúncios na vitrine.</h1>
+      <p class="page-hero__body">Membros anunciam produtos e serviços com um link para o próprio site ou WhatsApp. Todo anúncio novo ou editado passa pela moderação antes de aparecer.</p>
+    </div>
+  </section>
+
+  <div class="container cm-pagina">
+    <div id="aviso" class="cm-aviso" role="status" aria-live="polite" hidden></div>
+
+    <section class="cm-cartao cm-entrar" id="bloco-login" hidden aria-labelledby="login-titulo">
+      <h2 id="login-titulo" class="cm-cartao__titulo">Entre na sua conta</h2>
+      <p class="cm-legenda">Mandamos um link de acesso para o seu e-mail — sem senha.</p>
+      <form id="form-login" novalidate>
+        <div class="form-field">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" name="email" required autocomplete="email">
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar link de acesso</button>
+      </form>
+    </section>
+
+    <section class="cm-cartao" id="bloco-gratuito" hidden aria-labelledby="gratuito-titulo">
+      <h2 id="gratuito-titulo" class="cm-cartao__titulo">A vitrine é dos Membros</h2>
+      <p class="cm-legenda">Com 1 Título de Membro ou mais, você pode anunciar aqui. Se você deixar de ser Membro, seus anúncios saem da vitrine (sem serem apagados) e voltam quando você voltar a ser Membro.</p>
+      <div class="cm-acoes"><a class="btn btn-primary" href="/community#titulos">Virar Membro</a> <a class="btn btn-ghost" href="/conta">Minha conta</a></div>
+    </section>
+
+    <div id="bloco-loja" hidden>
+      <p class="cm-aviso-fixo"><strong>A venda acontece fora da plataforma.</strong> A San &amp; Co. só exibe ofertas aprovadas pela moderação e não recebe pagamentos nem intermedeia a compra. Combine e pague direto com o vendedor, pelo link dele. Viu algo errado? <a href="/contato">Avise a gente</a>.</p>
+      <section class="cm-bloco" aria-labelledby="form-titulo">
+        <div class="cm-bloco__head"><h2 id="form-titulo">Novo anúncio</h2></div>
+        <form id="form-produto" class="cm-form" novalidate>
+          <input type="hidden" id="pr-id">
+          <div class="form-field">
+            <label for="pr-titulo">Título (3 a 120 caracteres)</label>
+            <input type="text" id="pr-titulo" maxlength="120" required>
+          </div>
+          <div class="form-field">
+            <label for="pr-descricao">Descrição (o que é entregue, prazo, como funciona)</label>
+            <textarea id="pr-descricao" maxlength="2000" rows="5"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="pr-preco">Preço exibido em R$ (opcional)</label>
+            <input type="number" id="pr-preco" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <div class="form-field">
+            <label for="pr-link">Link do seu site ou WhatsApp (https://…)</label>
+            <input type="url" id="pr-link" required placeholder="https://wa.me/55DDDNUMERO">
+          </div>
+          <div class="cm-acoes">
+            <button type="submit" class="btn btn-primary" id="pr-salvar">Enviar para revisão</button>
+            <button type="button" class="btn btn-ghost" id="pr-cancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cm-bloco" aria-labelledby="meus-titulo">
+        <div class="cm-bloco__head"><h2 id="meus-titulo">Meus anúncios</h2></div>
+        <ul id="ml-lista" class="cm-produtos" aria-live="polite"><li class="cm-vazio">Carregando…</li></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" data-rodape>
+  <noscript><div class="container"><p class="footer-legal"><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="/contato">Atendimento</a></p></div></noscript>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"
+        integrity="sha384-CLZeq1dk8+Uzrs7TVvBUdlFoV5F0DMqgRoeHa8g5wJcuPe5SkVfEvdxB0ZuzlnBQ" crossorigin="anonymous"></script>
+<script src="/js/config.js"></script>
+<script src="/js/sb.js"></script>
+<script src="/js/minha-loja.js"></script>
+<script src="/js/rodape.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

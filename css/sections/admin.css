@@ -1,56 +1,18 @@
-body.admin-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(212,175,55,0.08), transparent 60%),
-    var(--bg-base);
-  padding: var(--gutter);
+/* ===== Painel da equipe (/admin) ===== */
+.admin-hero { padding-bottom: 2rem; }
+.adm-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.adm-abas { display: flex; gap: 0.5rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+.adm-abas button {
+  background: transparent; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-secondary); font: inherit; font-size: 0.95rem;
+  padding: 0.75rem 1rem; cursor: pointer;
 }
-
-.admin-login {
-  width: 100%;
-  max-width: 380px;
-}
-
-.admin-login__brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 2.5rem;
-  text-align: center;
-}
-.admin-login__brand img { width: 44px; height: 44px; }
-.admin-login__brand span {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-}
-.admin-login__brand small {
-  display: block;
-  color: var(--text-tertiary);
-  font-size: 0.8rem;
-  margin-top: 0.2rem;
-}
-
-.admin-login__panel {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 2.25rem;
-}
-
-.admin-login__panel .btn-primary {
-  width: 100%;
-  justify-content: center;
-  margin-top: 0.5rem;
-}
-
-.admin-login__note {
-  margin-top: 1.5rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-tertiary);
-}
+.adm-abas button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--gold); }
+.adm-abas button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.adm-filtro { margin: 0; min-width: 220px; }
+.adm-sep { margin-top: 3rem; }
+.adm-fila { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.adm-fila li { background: var(--bg-elevated); border: 1px solid var(--border-hair); border-radius: var(--radius-m); padding: 1.1rem 1.25rem; display: grid; gap: 0.5rem; }
+.adm-msg { white-space: pre-line; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; border-left: 2px solid var(--border-strong); padding-left: 0.9rem; }
+.adm-json { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-tertiary); white-space: pre-wrap; word-break: break-word; max-width: 48ch; }
+.adm-motivo { width: 100%; min-height: 70px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-s); padding: 0.5rem; font: inherit; font-size: 0.9rem; }

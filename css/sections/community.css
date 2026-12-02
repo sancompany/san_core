@@ -88,9 +88,39 @@
 .cm-acoes { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
 .cm-perigo { color: #E0806F; border-color: rgba(224, 128, 111, 0.4); }
 
+/* Aceite dos Termos antes do botão de compra */
+.cm-aceite { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 1rem; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); cursor: pointer; }
+.cm-aceite input { margin-top: 0.2rem; accent-color: var(--gold); width: 1rem; height: 1rem; flex: none; }
+.cm-aceite a, .cm-legenda a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Páginas de uma coluna: /conta, /vitrine, /minha-loja, /admin */
+.cm-pagina { padding-bottom: var(--section-y); }
+.cm-entrar { max-width: 440px; }
+.cm-faixa { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+.cm-faixa .cm-acoes .btn, .cm-entrar .btn { justify-content: center; }
+.cm-excluir { margin-top: 2rem; border: 1px solid rgba(224, 128, 111, 0.35); border-radius: var(--radius-m); padding: 1rem 1.25rem; }
+.cm-excluir summary { cursor: pointer; color: #E0806F; font-weight: 500; }
+.cm-excluir[open] summary { margin-bottom: 1rem; }
+.cm-excluir form { margin-top: 1rem; max-width: 420px; }
+.cm-aviso[data-tipo="ok"] { border-left-color: var(--gold); }
+
+/* Vitrine e Minha loja */
+.cm-produtos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.cm-produto { background: var(--bg-elevated); border: 1px solid var(--border-hair); border-radius: var(--radius-m); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.cm-produto__preco { font-family: var(--font-display); color: var(--gold); font-size: 1.2rem; }
+.cm-produto__desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; white-space: pre-line; flex: 1; }
+.cm-produto .btn { align-self: flex-start; }
+.cm-selo { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-dim); }
+.cm-selo[data-status="reprovado"], .cm-selo[data-status="removido"] { color: #E0806F; }
+.cm-motivo { font-size: 0.85rem; color: #E0806F; line-height: 1.5; }
+.cm-form { display: grid; gap: 0.25rem; max-width: 640px; }
+.cm-form textarea, .cm-form select { width: 100%; }
+.cm-aviso-fixo { border: 1px dashed var(--border-strong); border-radius: var(--radius-s); padding: 0.9rem 1.1rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 2rem; }
+
 .btn:focus-visible, .form-field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 @media (max-width: 900px) {
   .cm-grid { grid-template-columns: 1fr; }
   .cm-lateral { position: static; order: -1; }
 }
+.cm-rodape-acoes { margin-top: 2.5rem; }

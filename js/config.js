@@ -7,4 +7,17 @@ window.SANCOCORE = Object.freeze({
   funcoes: 'https://wnbztsprmzarexnncchg.supabase.co/functions/v1',
   checkout: 'https://checkout.sancocore.com.br/index.html',
   contratante: 'sancocore',
+  // Versão vigente dos Termos de Uso e da Política de Privacidade. Muda junto com
+  // termos.html, privacidade.html e sancocore.versao_termos() (o banco recusa compra
+  // com versão diferente).
+  termosVersao: '1.0',
+  // Identificação do fornecedor (Decreto 7.962/2013, art. 2º), lida pelo rodapé e
+  // pelos documentos legais. `endereco` em branco aparece como pendente.
+  fornecedor: {
+    nomeComercial: 'SAN & CO.',
+    razaoSocial: '68.949.029 BRUNO HENRIQUE SANCHES',
+    cnpj: '68.949.029/0001-58',
+    endereco: '',
+    atendimento: 'https://wa.me/5516994635946',
+  },
 });

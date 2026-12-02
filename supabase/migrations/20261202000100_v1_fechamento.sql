@@ -112,8 +112,9 @@ revoke all on sancocore.mensagens_contato from anon, authenticated;
 grant all on sancocore.mensagens_contato to service_role;
 grant select on sancocore.mensagens_contato to authenticated;
 grant update (status) on sancocore.mensagens_contato to authenticated;
+-- A equipe de atendimento lê tudo; quem escreveu logado lê as próprias (exportação LGPD).
 create policy contato_equipe_le on sancocore.mensagens_contato for select
-  using (sancocore.tem_papel('support') or sancocore.tem_papel('admin'));
+  using (user_id = (select auth.uid()) or sancocore.tem_papel('support') or sancocore.tem_papel('admin'));
 create policy contato_equipe_atende on sancocore.mensagens_contato for update
   using (sancocore.tem_papel('support') or sancocore.tem_papel('admin'));
 
@@ -140,6 +141,39 @@ begin
   return jsonb_build_object('ok', true);
 end;
 $$;
+
+-- Excluir a conta também apaga as mensagens de contato dela (logada ou pelo mesmo
+-- e-mail) e os itens da fila humana que apontavam para elas.
+create or replace function sancocore.anonimizar_conta(p_user uuid)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_perfil sancocore.profiles;
+  v_email  text;
+begin
+  select * into v_perfil from sancocore.profiles where id = p_user for update;
+  if not found then
+    return jsonb_build_object('ok', false, 'codigo', 'conta_nao_encontrada');
+  end if;
+  if v_perfil.excluido_em is not null then
+    return jsonb_build_object('ok', true, 'repetido', true);
+  end if;
+  select lower(email) into v_email from auth.users where id = p_user;
+
+  delete from sancocore.escalonamentos e
+   where e.origem_tabela = 'mensagens_contato'
+     and e.origem_id in (select m.id::text from sancocore.mensagens_contato m
+                          where m.user_id = p_user or lower(m.email) = v_email);
+  delete from sancocore.mensagens_contato where user_id = p_user or lower(email) = v_email;
+
+  update sancocore.profiles set nome = null, excluido_em = now() where id = p_user;
+  delete from sancocore.produtos_comunidade where membro_id = p_user;
+  delete from sancocore.user_roles where user_id = p_user;
+  delete from sancocore.convites_equipe where email = v_email;
+  insert into sancocore.solicitacoes_titular (user_id, tipo, atendida_em) values (p_user, 'exclusao', now());
+  return jsonb_build_object('ok', true, 'repetido', false);
+end;
+$$;
+revoke execute on function sancocore.anonimizar_conta(uuid) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 4. Equipe: convites e concessão por e-mail

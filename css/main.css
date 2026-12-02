@@ -240,7 +240,8 @@ p { margin: 0; }
   margin-bottom: 0.55rem;
 }
 .form-field input,
-.form-field textarea {
+.form-field textarea,
+.form-field select {
   width: 100%;
   background: transparent;
   border: none;
@@ -253,11 +254,14 @@ p { margin: 0; }
   transition: border-color var(--dur-fast) var(--ease);
 }
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select:focus {
   border-color: var(--gold);
   outline: none;
 }
 .form-field textarea { resize: vertical; min-height: 100px; }
+.form-field select option { background: var(--bg-elevated); color: var(--text-primary); }
+.form-field input[type="file"] { border-bottom: none; font-size: 0.9rem; }
 
 /* ===== Utilidades de revelação ===== */
 [data-reveal] {
@@ -288,3 +292,16 @@ p { margin: 0; }
 
 /* hidden sempre esconde, mesmo em elemento com display próprio (grid, flex) */
 [hidden] { display: none !important; }
+
+/* Identificação do fornecedor e links legais (js/rodape.js) */
+.footer-legal {
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hair);
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.footer-legal a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.footer-legal a:hover { color: var(--gold); }
