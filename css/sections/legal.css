@@ -1,0 +1,12 @@
+/* ===== Termos, Privacidade e 404 ===== */
+.lg-texto { max-width: 760px; padding-bottom: var(--section-y); }
+.lg-texto h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin: 2.75rem 0 0.9rem; scroll-margin-top: 6rem; }
+.lg-texto p, .lg-texto li { color: var(--text-secondary); line-height: 1.75; }
+.lg-texto p { margin-bottom: 1rem; }
+.lg-texto ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+.lg-texto strong { color: var(--text-primary); font-weight: 600; }
+.lg-texto a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.lg-destaque { border-left: 3px solid var(--gold); background: var(--bg-elevated); padding: 1rem 1.25rem; border-radius: var(--radius-s); }
+.lg-fornecedor { list-style: none; padding-left: 0 !important; font-family: var(--font-mono); font-size: 0.88rem; }
+.lg-404 { min-height: 60vh; display: flex; align-items: center; }
+.lg-404__acoes { margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }

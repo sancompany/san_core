@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contato — San & Co.</title>
 <meta name="description" content="Fale com a San & Co.">
-<link rel="icon" href="assets/logo/logo-sanco.png">
+<link rel="icon" href="/assets/logo/logo-sanco.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/sections/contato.css">
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/sections/community.css">
+<link rel="stylesheet" href="/css/sections/contato.css">
 </head>
 <body>
 
@@ -19,60 +20,56 @@
 
 <header class="site-header">
   <div class="container">
-    <a href="index.html" class="brand">
-      <img src="assets/logo/logo-sanco.png" alt="Brasão San & Co.">
+    <a href="/" class="brand">
+      <img src="/assets/logo/logo-sanco.png" alt="Brasão San & Co.">
       <span>San <span class="amp">&amp;</span> Co.</span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
     <nav class="main-nav">
-      <a href="index.html"><span class="idx">01</span>Home</a>
-      <a href="community.html"><span class="idx">02</span>Comunidade</a>
-      <a href="vitrine.html"><span class="idx">03</span>Vitrine</a>
-      <a href="empresas.html"><span class="idx">04</span>Empresas</a>
-      <a href="contato.html" aria-current="page"><span class="idx">05</span>Contato</a>
+      <a href="/"><span class="idx">01</span>Home</a>
+      <a href="/community"><span class="idx">02</span>Comunidade</a>
+      <a href="/vitrine"><span class="idx">03</span>Vitrine</a>
+      <a href="/empresas"><span class="idx">04</span>Empresas</a>
+      <a href="/contato" aria-current="page"><span class="idx">05</span>Contato</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="page-hero">
+<section class="page-hero">
     <div class="container">
       <p class="eyebrow">Contato</p>
-      <h1>Fale com a holding.</h1>
-      <p class="page-hero__body">Dúvidas, parcerias ou proposta de afiliação — escolha o canal que preferir.</p>
+      <h1>Fale com a San &amp; Co.</h1>
+      <p class="page-hero__body">Dúvidas, atendimento sobre a sua conta, parcerias ou proposta de afiliação — escolha o canal que preferir.</p>
     </div>
   </section>
 
   <section class="contato-wrap container">
     <div>
-      <div id="contato-confirmacao" role="status">Mensagem recebida. A San &amp; Co. entrará em contato em breve.</div>
+      <div id="contato-confirmacao" role="status">Mensagem recebida. A San &amp; Co. responde pelo e-mail informado.</div>
+      <div id="aviso" class="cm-aviso" role="alert" hidden></div>
 
       <form id="form-contato" novalidate>
         <div class="form-row">
           <div class="form-field">
             <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" required autocomplete="name">
+            <input type="text" id="nome" name="nome" required maxlength="120" autocomplete="name">
           </div>
           <div class="form-field">
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" required autocomplete="email">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="assunto">Assunto</label>
-            <input type="text" id="assunto" name="assunto" required>
-          </div>
-          <div class="form-field">
-            <label for="numero">Número</label>
-            <input type="tel" id="numero" name="numero" required autocomplete="tel">
+            <input type="email" id="email" name="email" required maxlength="200" autocomplete="email">
           </div>
         </div>
         <div class="form-field">
-          <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" required></textarea>
+          <label for="assunto">Assunto</label>
+          <input type="text" id="assunto" name="assunto" required maxlength="150">
         </div>
-        <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+        <div class="form-field">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" required maxlength="4000"></textarea>
+        </div>
+        <p class="contato-nota">Usamos esses dados só para responder. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
+        <button type="submit" class="btn btn-primary" id="contato-enviar">Enviar mensagem</button>
       </form>
     </div>
 
@@ -88,9 +85,12 @@
   <noscript><div class="container"><p class="footer-legal"><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="/contato">Atendimento</a></p></div></noscript>
 </footer>
 
-<script src="js/contato.js"></script>
-<script src="js/config.js"></script>
-<script src="js/rodape.js"></script>
-<script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"
+        integrity="sha384-CLZeq1dk8+Uzrs7TVvBUdlFoV5F0DMqgRoeHa8g5wJcuPe5SkVfEvdxB0ZuzlnBQ" crossorigin="anonymous"></script>
+<script src="/js/config.js"></script>
+<script src="/js/sb.js"></script>
+<script src="/js/contato.js"></script>
+<script src="/js/rodape.js"></script>
+<script src="/js/main.js"></script>
 </body>
 </html>

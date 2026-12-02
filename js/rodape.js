@@ -33,6 +33,12 @@
       link('/contato', 'Atendimento'),
       ...(F.atendimento ? [' · ', link(F.atendimento, 'WhatsApp', { target: '_blank', rel: 'noopener' })] : [])));
 
+  // Termos e Privacidade mostram os mesmos dados do fornecedor (o HTML traz a reserva).
+  document.querySelectorAll('[data-fornecedor]').forEach((n) => { const v = F[n.dataset.fornecedor]; if (v) n.textContent = v; });
+  document.querySelectorAll('[data-fornecedor-link]').forEach((n) => { const v = F[n.dataset.fornecedorLink]; if (v) n.href = v; });
+  const versao = window.SANCOCORE?.termosVersao;
+  if (versao) document.querySelectorAll('[data-termos-versao]').forEach((n) => { n.textContent = versao; });
+
   alvo.replaceChildren(
     el('div', { className: 'container' },
       el('div', {}, marca, el('p', { className: 'footer-tag' },

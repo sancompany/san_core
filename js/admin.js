@@ -142,7 +142,7 @@
   async function salvarConteudo(e) {
     e.preventDefault();
     const titulo = $('ac-titulo').value.trim();
-    if (!titulo) { aviso('O conteúdo precisa de um título.', 'erro'); return; }
+    if (!titulo) { aviso('O conteúdo precisa de um nome.', 'erro'); return; }
     const arquivo = $('ac-arquivo').files[0];
     if (arquivo && !/\.(pdf|epub)$/i.test(arquivo.name)) { aviso('Envie um PDF ou EPUB.', 'erro'); return; }
     if (arquivo && arquivo.size > 50 * 1024 * 1024) { aviso('O arquivo passa de 50 MB.', 'erro'); return; }

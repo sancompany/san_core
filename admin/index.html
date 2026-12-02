@@ -93,7 +93,7 @@
           <input type="hidden" id="ac-id">
           <div class="form-field"><label for="ac-tipo">Tipo</label>
             <select id="ac-tipo"><option value="ebook">E-book</option><option value="post">Ensinamento</option><option value="guia">Guia</option><option value="video">Vídeo</option></select></div>
-          <div class="form-field"><label for="ac-titulo">Título</label><input type="text" id="ac-titulo" maxlength="200" required></div>
+          <div class="form-field"><label for="ac-titulo">Nome do conteúdo</label><input type="text" id="ac-titulo" maxlength="200" required></div>
           <div class="form-field"><label for="ac-resumo">Resumo (aparece para todos, mesmo com cadeado)</label><textarea id="ac-resumo" rows="2" maxlength="600"></textarea></div>
           <div class="form-field"><label for="ac-corpo">Texto (só quem tem o nível lê)</label><textarea id="ac-corpo" rows="8"></textarea></div>
           <div class="form-field"><label for="ac-nivel">Visível para</label>
@@ -110,7 +110,7 @@
         </form>
         <div class="cm-bloco__head adm-sep"><h2>Conteúdos</h2></div>
         <div class="cm-tabela-wrap"><table class="cm-tabela">
-          <thead><tr><th scope="col">Título</th><th scope="col">Tipo</th><th scope="col">Nível</th><th scope="col">Situação</th><th scope="col">Arquivo</th><th scope="col"><span class="sr-only">Opções</span></th></tr></thead>
+          <thead><tr><th scope="col">Conteúdo</th><th scope="col">Tipo</th><th scope="col">Nível</th><th scope="col">Situação</th><th scope="col">Arquivo</th><th scope="col"><span class="sr-only">Opções</span></th></tr></thead>
           <tbody id="ac-lista"></tbody></table></div>
       </section>
 
@@ -126,7 +126,7 @@
       <section class="adm-painel" id="aba-logs" role="tabpanel" hidden>
         <div class="cm-bloco__head"><h2>Registros do agente</h2><p class="cm-legenda">Os 100 mais recentes.</p></div>
         <div class="cm-tabela-wrap"><table class="cm-tabela">
-          <thead><tr><th scope="col">Quando</th><th scope="col">Ação</th><th scope="col">Alvo</th><th scope="col">Modelo</th><th scope="col">Detalhe</th></tr></thead>
+          <thead><tr><th scope="col">Quando</th><th scope="col">Evento</th><th scope="col">Alvo</th><th scope="col">Modelo</th><th scope="col">Detalhe</th></tr></thead>
           <tbody id="lg-lista"></tbody></table></div>
       </section>
     </div>

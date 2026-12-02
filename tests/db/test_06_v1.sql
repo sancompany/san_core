@@ -178,6 +178,28 @@ do $$ begin
 end $$;
 rollback;
 
+-- 5b. Excluir a conta apaga as mensagens de contato dela (logada ou pelo e-mail) e a fila.
+begin;
+update auth.users set email = 'gil@teste.co' where id = :G;
+select teste.como(:G);
+set local role authenticated;
+select sancocore.enviar_contato('Gil', 'outro@teste.co', 'Logado', 'Mensagem logada.');
+do $$ begin
+  assert (select count(*) from sancocore.mensagens_contato) = 1, 'quem escreveu logado lê a própria (exportação)';
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', true);
+set local role anon;
+select sancocore.enviar_contato('Gil', 'Gil@Teste.co', 'Sem login', 'Pelo mesmo e-mail da conta.');
+select sancocore.enviar_contato('Ana', 'ana@exemplo.com', 'De outra pessoa', 'Fica.');
+reset role;
+do $$ begin
+  assert (sancocore.anonimizar_conta('99999999-0000-0000-0000-00000000000a') ->> 'ok')::boolean, 'anonimizou';
+  assert (select count(*) from sancocore.mensagens_contato) = 1, 'só a mensagem de outra pessoa fica';
+  assert (select count(*) from sancocore.escalonamentos where motivo = 'contato') = 1, 'a fila acompanha';
+end $$;
+rollback;
+
 -- 6. Convites: o primeiro admin, antes ou depois do primeiro login.
 begin;
 do $$ begin

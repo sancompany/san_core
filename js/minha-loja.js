@@ -71,7 +71,7 @@
     const descricao = $('pr-descricao').value.trim();
     const precoTxt = $('pr-preco').value.trim();
     const link = $('pr-link').value.trim();
-    if (titulo.length < 3) { aviso('O título precisa de pelo menos 3 caracteres.', 'erro'); return; }
+    if (titulo.length < 3) { aviso('O nome precisa de pelo menos 3 caracteres.', 'erro'); return; }
     if (!/^https:\/\/[^\s]+\.[^\s]+/i.test(link)) { aviso('O link precisa começar com https:// (site ou WhatsApp).', 'erro'); return; }
     const preco = precoTxt === '' ? null : Number(precoTxt);
     if (preco !== null && !(preco >= 0)) { aviso('Preço inválido.', 'erro'); return; }
